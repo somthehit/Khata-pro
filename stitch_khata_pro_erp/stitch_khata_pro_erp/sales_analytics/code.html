@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Sales Analytics Dashboard - Khata Pro</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Noto+Sans:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary": "#006397",
+                        "primary": "#002645",
+                        "error": "#ba1a1a",
+                        "surface-container-highest": "#d3e4fe",
+                        "surface": "#f8f9ff",
+                        "surface-dim": "#cbdbf5",
+                        "on-secondary-fixed": "#001d31",
+                        "tertiary-container": "#513500",
+                        "on-tertiary-container": "#c79e60",
+                        "tertiary": "#352100",
+                        "on-secondary-container": "#004d77",
+                        "inverse-surface": "#213145",
+                        "surface-container-high": "#dce9ff",
+                        "on-tertiary-fixed-variant": "#5f410b",
+                        "tertiary-fixed": "#ffddb0",
+                        "tertiary-fixed-dim": "#ecbf7e",
+                        "primary-fixed-dim": "#a9c9f2",
+                        "primary-container": "#1a3c5e",
+                        "on-primary-container": "#87a7ce",
+                        "on-background": "#0b1c30",
+                        "inverse-on-surface": "#eaf1ff",
+                        "surface-variant": "#d3e4fe",
+                        "on-primary-fixed": "#001d36",
+                        "background": "#f8f9ff",
+                        "on-surface-variant": "#43474e",
+                        "secondary-fixed-dim": "#92ccff",
+                        "secondary-container": "#71c0fe",
+                        "on-error-container": "#93000a",
+                        "on-error": "#ffffff",
+                        "on-primary-fixed-variant": "#28496b",
+                        "surface-container": "#e5eeff",
+                        "surface-bright": "#f8f9ff",
+                        "outline-variant": "#c3c6cf",
+                        "on-primary": "#ffffff",
+                        "secondary-fixed": "#cce5ff",
+                        "on-secondary": "#ffffff",
+                        "surface-container-low": "#eff4ff",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-fixed": "#281800",
+                        "surface-tint": "#416084",
+                        "on-tertiary": "#ffffff",
+                        "primary-fixed": "#d1e4ff",
+                        "error-container": "#ffdad6",
+                        "outline": "#73777f",
+                        "on-surface": "#0b1c30",
+                        "inverse-primary": "#a9c9f2",
+                        "on-secondary-fixed-variant": "#004b73"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "unit": "4px",
+                        "margin-mobile": "16px",
+                        "container-max": "1440px",
+                        "margin-desktop": "40px",
+                        "gutter": "24px"
+                    },
+                    "fontFamily": {
+                        "label-devanagari": ["Noto Sans"],
+                        "body-md": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "data-number": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "display-md": ["Inter"],
+                        "body-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-devanagari": ["14px", {"lineHeight": "22px", "fontWeight": "400"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "display-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "data-number": ["14px", {"lineHeight": "20px", "fontWeight": "600"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "display-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "body-sm": ["12px", {"lineHeight": "16px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .chart-container { position: relative; width: 100%; height: 300px; }
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 24px;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md overflow-x-hidden">
+<!-- TopNavBar Implementation -->
+<header class="sticky top-0 z-50 flex justify-between items-center w-full px-10 h-16 bg-surface-container-lowest border-b border-outline-variant shadow-sm">
+<div class="flex items-center gap-6">
+<h1 class="font-display-md text-display-md font-bold text-primary">Khata Pro</h1>
+<div class="hidden md:flex items-center bg-surface-container-low px-3 py-1.5 rounded-lg border border-outline-variant">
+<span class="material-symbols-outlined text-on-surface-variant mr-2" data-icon="search">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-body-md p-0 w-64" placeholder="Search data..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="font-label-devanagari text-label-devanagari text-primary hover:bg-surface-container-high px-3 py-1.5 rounded transition-colors">नेपाली / EN</button>
+<div class="flex items-center gap-2">
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-high rounded-full transition-colors"><span class="material-symbols-outlined" data-icon="notifications">notifications</span></button>
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-high rounded-full transition-colors"><span class="material-symbols-outlined" data-icon="help_outline">help_outline</span></button>
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-high rounded-full transition-colors"><span class="material-symbols-outlined" data-icon="account_balance_wallet">account_balance_wallet</span></button>
+</div>
+<img alt="User profile" class="w-8 h-8 rounded-full border border-outline-variant" data-alt="A professional headshot of a corporate financial manager in a modern office, soft natural lighting, wearing a clean suit, symbolizing authority and efficiency. The background shows a blurry financial district skyscraper, consistent with high-end corporate UI design." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCAG0V74t4k6MpB7SElw37mVdksuqrYYgCuq4O2Ky7hlbTBJTNt3JWQoPn42A-HJ_jW20FTm2bmfS3E6f6MxA26nJvmsTovJ0kESEGwnds_3ztclHNK8BEdsysQ75wxH5XPfi8j7CgwJm9WWPz2hO3BV_b2uEDklJZT8gGTNRDQG3gB4V12KiZzUiFVVMv0K0nB4VJWLsEtBO7KpMHdGXcfZEwSJdbgNa-02zoslvtpnijy8gafr52jddjOL_WpT-n0rai0jcKtZug"/>
+</div>
+</header>
+<div class="flex min-h-screen">
+<!-- SideNavBar Implementation -->
+<aside class="fixed left-0 top-16 h-[calc(100vh-64px)] w-72 bg-surface-container-low border-r border-outline-variant flex flex-col py-6 px-4 z-40">
+<div class="mb-8 px-2">
+<div class="flex items-center gap-3 mb-2">
+<div class="w-10 h-10 bg-primary flex items-center justify-center rounded-lg text-on-primary">
+<span class="material-symbols-outlined" data-icon="corporate_fare">corporate_fare</span>
+</div>
+<div>
+<p class="font-display-md text-[16px] font-bold text-primary">Acme Corp Nepal</p>
+<p class="text-body-sm text-on-surface-variant">PAN: 601234567</p>
+</div>
+</div>
+<button class="w-full mt-4 bg-primary text-on-primary py-3 rounded-xl font-semibold hover:bg-primary-container transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+                    New Sale
+                </button>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="text-on-surface-variant flex items-center px-4 py-3 gap-3 hover:bg-surface-container-high rounded-xl transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-devanagari">Sales Overview</span>
+</a>
+<a class="text-on-surface-variant flex items-center px-4 py-3 gap-3 hover:bg-surface-container-high rounded-xl transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="font-label-devanagari">Customer Directory</span>
+</a>
+<a class="text-on-surface-variant flex items-center px-4 py-3 gap-3 hover:bg-surface-container-high rounded-xl transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="receipt_long">receipt_long</span>
+<span class="font-label-devanagari">Invoices &amp; Billing</span>
+</a>
+<a class="text-on-surface-variant flex items-center px-4 py-3 gap-3 hover:bg-surface-container-high rounded-xl transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="request_quote">request_quote</span>
+<span class="font-label-devanagari">Quotations</span>
+</a>
+<a class="bg-secondary-container text-on-secondary-container rounded-xl font-semibold flex items-center px-4 py-3 gap-3 translate-x-1 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="font-label-devanagari">Financial Reports</span>
+</a>
+</nav>
+<div class="mt-auto pt-6 border-t border-outline-variant space-y-1">
+<a class="text-on-surface-variant flex items-center px-4 py-3 gap-3 hover:bg-surface-container-high rounded-xl transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-devanagari">Settings</span>
+</a>
+<a class="text-on-surface-variant flex items-center px-4 py-3 gap-3 hover:bg-surface-container-high rounded-xl transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="contact_support">contact_support</span>
+<span class="font-label-devanagari">Support</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-72 flex-1 p-8 overflow-y-auto bg-surface">
+<!-- Header & Date Toggle -->
+<div class="flex justify-between items-end mb-8">
+<div>
+<h2 class="font-display-lg text-display-lg text-primary mb-1">Financial Sales Analytics</h2>
+<p class="text-body-md text-on-surface-variant font-label-devanagari">बिक्री विश्लेषण रिपोर्ट - Fiscal Year 2080/81</p>
+</div>
+<div class="flex flex-col items-end gap-3">
+<div class="inline-flex bg-surface-container-low p-1 rounded-full border border-outline-variant">
+<button class="px-4 py-1.5 rounded-full text-body-sm font-semibold bg-primary text-on-primary transition-all">BS (बिक्रम संवत)</button>
+<button class="px-4 py-1.5 rounded-full text-body-sm font-semibold text-on-surface-variant hover:bg-surface-container-high transition-all">AD (ईस्वी)</button>
+</div>
+<div class="flex items-center gap-2 bg-white border border-outline-variant px-3 py-1.5 rounded-lg shadow-sm cursor-pointer hover:border-secondary transition-colors">
+<span class="material-symbols-outlined text-secondary" data-icon="calendar_month">calendar_month</span>
+<span class="text-body-sm font-data-number">1 Shrawan, 2080 - 31 Ashar, 2081</span>
+</div>
+</div>
+</div>
+<!-- KPI Cards Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+<!-- KPI Card 1 -->
+<div class="bg-white p-6 rounded-xl border border-outline-variant shadow-sm hover:shadow-md transition-shadow">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-surface-container-low rounded-lg">
+<span class="material-symbols-outlined text-secondary" data-icon="payments">payments</span>
+</div>
+<span class="text-xs font-bold text-green-600 bg-green-50 px-2 py-0.5 rounded-full">+12.5%</span>
+</div>
+<p class="text-body-sm text-on-surface-variant font-label-devanagari">Gross Sales (कुल बिक्री)</p>
+<p class="font-display-md text-display-md text-primary mt-1">Rs. 42,50,000</p>
+</div>
+<!-- KPI Card 2 -->
+<div class="bg-white p-6 rounded-xl border border-outline-variant shadow-sm hover:shadow-md transition-shadow">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-surface-container-low rounded-lg">
+<span class="material-symbols-outlined text-secondary" data-icon="trending_up">trending_up</span>
+</div>
+<span class="text-xs font-bold text-green-600 bg-green-50 px-2 py-0.5 rounded-full">+4.2%</span>
+</div>
+<p class="text-body-sm text-on-surface-variant font-label-devanagari">Net Profit Margin</p>
+<p class="font-display-md text-display-md text-primary mt-1">28.4%</p>
+</div>
+<!-- KPI Card 3 -->
+<div class="bg-white p-6 rounded-xl border border-outline-variant shadow-sm hover:shadow-md transition-shadow">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-surface-container-low rounded-lg">
+<span class="material-symbols-outlined text-secondary" data-icon="shopping_basket">shopping_basket</span>
+</div>
+<span class="text-xs font-bold text-error bg-red-50 px-2 py-0.5 rounded-full">-1.8%</span>
+</div>
+<p class="text-body-sm text-on-surface-variant font-label-devanagari">Avg Order Value</p>
+<p class="font-display-md text-display-md text-primary mt-1">Rs. 18,420</p>
+</div>
+<!-- KPI Card 4 -->
+<div class="bg-white p-6 rounded-xl border border-outline-variant shadow-sm hover:shadow-md transition-shadow">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-surface-container-low rounded-lg">
+<span class="material-symbols-outlined text-secondary" data-icon="rocket_launch">rocket_launch</span>
+</div>
+<span class="text-xs font-bold text-green-600 bg-green-50 px-2 py-0.5 rounded-full">+22.1%</span>
+</div>
+<p class="text-body-sm text-on-surface-variant font-label-devanagari">Sales Growth %</p>
+<p class="font-display-md text-display-md text-primary mt-1">15.8%</p>
+</div>
+</div>
+<!-- Main Charts Row -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+<!-- Revenue vs Target Line Chart -->
+<div class="lg:col-span-2 bg-white p-6 rounded-xl border border-outline-variant shadow-sm">
+<div class="flex justify-between items-center mb-6">
+<div>
+<h3 class="font-display-md text-[18px] text-primary">Revenue vs Target</h3>
+<p class="text-body-sm text-on-surface-variant font-label-devanagari">मासिक राजस्व र लक्ष्य तुलना</p>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-1.5">
+<span class="w-3 h-3 rounded-full bg-secondary"></span>
+<span class="text-xs">Revenue</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="w-3 h-3 rounded-full bg-surface-dim"></span>
+<span class="text-xs">Target</span>
+</div>
+</div>
+</div>
+<div class="h-[300px] flex items-end gap-4 px-2">
+<!-- Simulated Chart Bars/Lines -->
+<div class="flex-1 flex flex-col items-center gap-1">
+<div class="w-full relative h-full flex items-end">
+<div class="w-1/2 bg-surface-dim h-[60%] rounded-t-sm"></div>
+<div class="w-1/2 bg-secondary h-[75%] rounded-t-sm -ml-1 shadow-lg"></div>
+</div>
+<span class="text-[10px] uppercase text-on-surface-variant">Shr</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-1">
+<div class="w-full relative h-full flex items-end">
+<div class="w-1/2 bg-surface-dim h-[70%] rounded-t-sm"></div>
+<div class="w-1/2 bg-secondary h-[65%] rounded-t-sm -ml-1 shadow-lg"></div>
+</div>
+<span class="text-[10px] uppercase text-on-surface-variant">Bha</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-1">
+<div class="w-full relative h-full flex items-end">
+<div class="w-1/2 bg-surface-dim h-[65%] rounded-t-sm"></div>
+<div class="w-1/2 bg-secondary h-[80%] rounded-t-sm -ml-1 shadow-lg"></div>
+</div>
+<span class="text-[10px] uppercase text-on-surface-variant">Aso</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-1">
+<div class="w-full relative h-full flex items-end">
+<div class="w-1/2 bg-surface-dim h-[80%] rounded-t-sm"></div>
+<div class="w-1/2 bg-secondary h-[95%] rounded-t-sm -ml-1 shadow-lg"></div>
+</div>
+<span class="text-[10px] uppercase text-on-surface-variant">Kar</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-1">
+<div class="w-full relative h-full flex items-end">
+<div class="w-1/2 bg-surface-dim h-[75%] rounded-t-sm"></div>
+<div class="w-1/2 bg-secondary h-[70%] rounded-t-sm -ml-1 shadow-lg"></div>
+</div>
+<span class="text-[10px] uppercase text-on-surface-variant">Man</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-1">
+<div class="w-full relative h-full flex items-end">
+<div class="w-1/2 bg-surface-dim h-[85%] rounded-t-sm"></div>
+<div class="w-1/2 bg-secondary h-[90%] rounded-t-sm -ml-1 shadow-lg"></div>
+</div>
+<span class="text-[10px] uppercase text-on-surface-variant">Pou</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-1">
+<div class="w-full relative h-full flex items-end">
+<div class="w-1/2 bg-surface-dim h-[60%] rounded-t-sm"></div>
+<div class="w-1/2 bg-secondary h-[85%] rounded-t-sm -ml-1 shadow-lg"></div>
+</div>
+<span class="text-[10px] uppercase text-on-surface-variant">Mag</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-1">
+<div class="w-full relative h-full flex items-end">
+<div class="w-1/2 bg-surface-dim h-[75%] rounded-t-sm"></div>
+<div class="w-1/2 bg-secondary h-[80%] rounded-t-sm -ml-1 shadow-lg"></div>
+</div>
+<span class="text-[10px] uppercase text-on-surface-variant">Fal</span>
+</div>
+</div>
+</div>
+<!-- Sales Leaderboard -->
+<div class="bg-white p-6 rounded-xl border border-outline-variant shadow-sm">
+<h3 class="font-display-md text-[18px] text-primary mb-6">Top Salespersons</h3>
+<div class="space-y-6">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center font-bold text-secondary">1</div>
+<div class="flex-1">
+<p class="text-body-md font-bold text-primary">Pratiksha Sharma</p>
+<p class="text-body-sm text-on-surface-variant">Kathmandu Cluster</p>
+</div>
+<div class="text-right">
+<p class="font-data-number text-primary">Rs. 8.4M</p>
+<p class="text-[10px] text-green-600 font-bold">104% Target</p>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-container-low flex items-center justify-center font-bold text-on-surface-variant">2</div>
+<div class="flex-1">
+<p class="text-body-md font-bold text-primary">Bibek Raj Giri</p>
+<p class="text-body-sm text-on-surface-variant">Butwal Cluster</p>
+</div>
+<div class="text-right">
+<p class="font-data-number text-primary">Rs. 7.2M</p>
+<p class="text-[10px] text-green-600 font-bold">98% Target</p>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-container-low flex items-center justify-center font-bold text-on-surface-variant">3</div>
+<div class="flex-1">
+<p class="text-body-md font-bold text-primary">Anjali Pokhrel</p>
+<p class="text-body-sm text-on-surface-variant">Pokhara Cluster</p>
+</div>
+<div class="text-right">
+<p class="font-data-number text-primary">Rs. 6.8M</p>
+<p class="text-[10px] text-on-surface-variant font-bold">92% Target</p>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-container-low flex items-center justify-center font-bold text-on-surface-variant">4</div>
+<div class="flex-1">
+<p class="text-body-md font-bold text-primary">Kiran Thapa</p>
+<p class="text-body-sm text-on-surface-variant">Lalitpur Cluster</p>
+</div>
+<div class="text-right">
+<p class="font-data-number text-primary">Rs. 5.1M</p>
+<p class="text-[10px] text-on-surface-variant font-bold">88% Target</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Products and Regional Row -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+<!-- Top Products Table -->
+<div class="bg-white rounded-xl border border-outline-variant shadow-sm overflow-hidden">
+<div class="p-6 border-b border-outline-variant">
+<h3 class="font-display-md text-[18px] text-primary">Top-Selling Offerings</h3>
+<p class="text-body-sm text-on-surface-variant font-label-devanagari">बढी बिक्री हुने उत्पादन र सेवाहरू</p>
+</div>
+<table class="w-full text-left">
+<thead class="bg-surface-container-low text-on-surface-variant text-[11px] uppercase tracking-wider">
+<tr>
+<th class="px-6 py-3 font-semibold">Product/Service</th>
+<th class="px-6 py-3 font-semibold text-right">Volume</th>
+<th class="px-6 py-3 font-semibold text-right">Revenue Share</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<tr class="hover:bg-surface-container-lowest transition-colors">
+<td class="px-6 py-4 font-body-md text-primary">Financial Consulting</td>
+<td class="px-6 py-4 text-right font-data-number">142</td>
+<td class="px-6 py-4 text-right">
+<div class="flex items-center justify-end gap-3">
+<div class="w-24 bg-surface-container-high h-1.5 rounded-full overflow-hidden">
+<div class="bg-secondary h-full" style="width: 45%;"></div>
+</div>
+<span class="text-xs font-bold text-primary">45%</span>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-lowest transition-colors">
+<td class="px-6 py-4 font-body-md text-primary">Enterprise Audit Tool</td>
+<td class="px-6 py-4 text-right font-data-number">88</td>
+<td class="px-6 py-4 text-right">
+<div class="flex items-center justify-end gap-3">
+<div class="w-24 bg-surface-container-high h-1.5 rounded-full overflow-hidden">
+<div class="bg-secondary h-full" style="width: 32%;"></div>
+</div>
+<span class="text-xs font-bold text-primary">32%</span>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-lowest transition-colors">
+<td class="px-6 py-4 font-body-md text-primary">SME Khata License</td>
+<td class="px-6 py-4 text-right font-data-number">342</td>
+<td class="px-6 py-4 text-right">
+<div class="flex items-center justify-end gap-3">
+<div class="w-24 bg-surface-container-high h-1.5 rounded-full overflow-hidden">
+<div class="bg-secondary h-full" style="width: 15%;"></div>
+</div>
+<span class="text-xs font-bold text-primary">15%</span>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-lowest transition-colors">
+<td class="px-6 py-4 font-body-md text-primary">VAT Filing Support</td>
+<td class="px-6 py-4 text-right font-data-number">210</td>
+<td class="px-6 py-4 text-right">
+<div class="flex items-center justify-end gap-3">
+<div class="w-24 bg-surface-container-high h-1.5 rounded-full overflow-hidden">
+<div class="bg-secondary h-full" style="width: 8%;"></div>
+</div>
+<span class="text-xs font-bold text-primary">8%</span>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Regional Performance Map -->
+<div class="bg-white p-6 rounded-xl border border-outline-variant shadow-sm relative overflow-hidden min-h-[400px]">
+<div class="mb-4">
+<h3 class="font-display-md text-[18px] text-primary">Regional Performance</h3>
+<p class="text-body-sm text-on-surface-variant font-label-devanagari">नेपालभरका शाखाहरुको प्रदर्शन</p>
+</div>
+<!-- Decorative Map Mockup -->
+<div class="absolute inset-0 top-24 opacity-10 flex items-center justify-center p-12">
+<span class="material-symbols-outlined text-[300px]" data-icon="map">map</span>
+</div>
+<!-- Location Pins & Data Overlay -->
+<div class="relative z-10 grid grid-cols-2 gap-4">
+<div class="p-4 bg-surface-container-low/80 backdrop-blur-sm border border-outline-variant rounded-lg">
+<div class="flex items-center gap-2 mb-1">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span class="text-xs font-bold text-primary uppercase">Bagmati</span>
+</div>
+<p class="font-data-number text-lg text-primary">Rs. 18.5M</p>
+<p class="text-[10px] text-green-600 font-bold">+18% vs Last Year</p>
+</div>
+<div class="p-4 bg-surface-container-low/80 backdrop-blur-sm border border-outline-variant rounded-lg">
+<div class="flex items-center gap-2 mb-1">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span class="text-xs font-bold text-primary uppercase">Gandaki</span>
+</div>
+<p class="font-data-number text-lg text-primary">Rs. 9.2M</p>
+<p class="text-[10px] text-on-surface-variant font-bold">+5% vs Last Year</p>
+</div>
+<div class="p-4 bg-surface-container-low/80 backdrop-blur-sm border border-outline-variant rounded-lg">
+<div class="flex items-center gap-2 mb-1">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span class="text-xs font-bold text-primary uppercase">Lumbini</span>
+</div>
+<p class="font-data-number text-lg text-primary">Rs. 7.8M</p>
+<p class="text-[10px] text-green-600 font-bold">+12% vs Last Year</p>
+</div>
+<div class="p-4 bg-surface-container-low/80 backdrop-blur-sm border border-outline-variant rounded-lg">
+<div class="flex items-center gap-2 mb-1">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span class="text-xs font-bold text-primary uppercase">Koshi</span>
+</div>
+<p class="font-data-number text-lg text-primary">Rs. 4.1M</p>
+<p class="text-[10px] text-error font-bold">-3% vs Last Year</p>
+</div>
+</div>
+<!-- Interactive Map Visualization Trigger -->
+<div class="absolute bottom-6 right-6">
+<button class="bg-primary text-on-primary text-xs px-4 py-2 rounded-full shadow-lg flex items-center gap-2 hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-[16px]" data-icon="open_in_full">open_in_full</span>
+                            View Detailed Map
+                        </button>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- Micro-interaction Scripts -->
+<script>
+        // Language Toggle Simulation
+        const langBtn = document.querySelector('button.font-label-devanagari');
+        langBtn.addEventListener('click', () => {
+            alert('Switching system language to Nepali/English...');
+        });
+
+        // Search highlight simulation
+        const searchInput = document.querySelector('input[placeholder="Search data..."]');
+        searchInput.addEventListener('focus', () => {
+            searchInput.parentElement.classList.add('border-secondary', 'ring-1', 'ring-secondary');
+        });
+        searchInput.addEventListener('blur', () => {
+            searchInput.parentElement.classList.remove('border-secondary', 'ring-1', 'ring-secondary');
+        });
+
+        // Tooltip or hover effect simulation for bars
+        document.querySelectorAll('.bg-secondary').forEach(bar => {
+            bar.addEventListener('mouseenter', () => {
+                bar.classList.add('opacity-80');
+            });
+            bar.addEventListener('mouseleave', () => {
+                bar.classList.remove('opacity-80');
+            });
+        });
+    </script>
+</body></html>

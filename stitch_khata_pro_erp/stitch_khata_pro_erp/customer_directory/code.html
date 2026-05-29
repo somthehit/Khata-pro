@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Customer Directory | Khata Pro</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Noto+Sans:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary": "#006397",
+                        "primary": "#002645",
+                        "error": "#ba1a1a",
+                        "surface-container-highest": "#d3e4fe",
+                        "surface": "#f8f9ff",
+                        "surface-dim": "#cbdbf5",
+                        "on-secondary-fixed": "#001d31",
+                        "tertiary-container": "#513500",
+                        "on-tertiary-container": "#c79e60",
+                        "tertiary": "#352100",
+                        "on-secondary-container": "#004d77",
+                        "inverse-surface": "#213145",
+                        "surface-container-high": "#dce9ff",
+                        "on-tertiary-fixed-variant": "#5f410b",
+                        "tertiary-fixed": "#ffddb0",
+                        "tertiary-fixed-dim": "#ecbf7e",
+                        "primary-fixed-dim": "#a9c9f2",
+                        "primary-container": "#1a3c5e",
+                        "on-primary-container": "#87a7ce",
+                        "on-background": "#0b1c30",
+                        "inverse-on-surface": "#eaf1ff",
+                        "surface-variant": "#d3e4fe",
+                        "on-primary-fixed": "#001d36",
+                        "background": "#f8f9ff",
+                        "on-surface-variant": "#43474e",
+                        "secondary-fixed-dim": "#92ccff",
+                        "secondary-container": "#71c0fe",
+                        "on-error-container": "#93000a",
+                        "on-error": "#ffffff",
+                        "on-primary-fixed-variant": "#28496b",
+                        "surface-container": "#e5eeff",
+                        "surface-bright": "#f8f9ff",
+                        "outline-variant": "#c3c6cf",
+                        "on-primary": "#ffffff",
+                        "secondary-fixed": "#cce5ff",
+                        "on-secondary": "#ffffff",
+                        "surface-container-low": "#eff4ff",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-fixed": "#281800",
+                        "surface-tint": "#416084",
+                        "on-tertiary": "#ffffff",
+                        "primary-fixed": "#d1e4ff",
+                        "error-container": "#ffdad6",
+                        "outline": "#73777f",
+                        "on-surface": "#0b1c30",
+                        "inverse-primary": "#a9c9f2",
+                        "on-secondary-fixed-variant": "#004b73"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "unit": "4px",
+                        "margin-mobile": "16px",
+                        "container-max": "1440px",
+                        "margin-desktop": "40px",
+                        "gutter": "24px"
+                    },
+                    "fontFamily": {
+                        "label-devanagari": ["Noto Sans"],
+                        "body-md": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "data-number": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "display-md": ["Inter"],
+                        "body-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-devanagari": ["14px", {"lineHeight": "22px", "fontWeight": "400"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "display-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "data-number": ["14px", {"lineHeight": "20px", "fontWeight": "600"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "display-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "body-sm": ["12px", {"lineHeight": "16px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+            text-transform: none;
+            letter-spacing: normal;
+            word-wrap: normal;
+            white-space: nowrap;
+            direction: ltr;
+        }
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md selection:bg-secondary-container selection:text-on-secondary-container">
+<!-- Top Navigation Shell -->
+<header class="sticky top-0 z-50 flex justify-between items-center w-full px-margin-desktop h-16 bg-surface-container-lowest border-b border-outline-variant shadow-sm">
+<div class="flex items-center gap-8">
+<h1 class="font-display-md text-display-md font-extrabold text-primary">Khata Pro</h1>
+<div class="hidden md:flex items-center gap-6">
+<nav class="flex gap-4">
+<a class="text-on-surface-variant hover:text-primary transition-colors font-body-md" href="#">Dashboard</a>
+<a class="text-secondary font-bold border-b-2 border-secondary font-body-md" href="#">Customer Directory</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-body-md" href="#">Invoices</a>
+</nav>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="flex items-center gap-2 px-3 py-1.5 rounded-lg border border-outline-variant hover:bg-surface-container-high transition-colors">
+<span class="text-label-devanagari font-label-devanagari">नेपाली / EN</span>
+</button>
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary" data-icon="notifications">notifications</span>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary" data-icon="help_outline">help_outline</span>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary" data-icon="account_balance_wallet">account_balance_wallet</span>
+<div class="w-8 h-8 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container overflow-hidden">
+<img alt="User profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCOjyMrj5fJyydYPO9wZooorzbhNMaF2kT6wg9PhJj5bPZyAV7T-nacQpDBl5UI8TP-Ylrsld1hFk_nHQtWY9qxQVKLNQFEu7InVOxtaZTynOBOO-_HJxoWOmdLASnxgW7gytOkO1kUJAMT-YE-UUKQshEgVSI3UPRyMdMW4ZNdRRkirebuq-PjkXcx65F97SrAebE9WRHCcC4_SrUSH-wtoxlNsU9qrKXd9VWf_fwEeM44VBXD5FjyhXuCaboEWW_sPUbE4z76WNo"/>
+</div>
+</div>
+</div>
+</header>
+<div class="flex min-h-[calc(100vh-64px)]">
+<!-- Side Navigation Shell -->
+<aside class="fixed left-0 top-16 h-[calc(100vh-64px)] w-72 bg-surface-container-low border-r border-outline-variant flex flex-col py-6 px-4 z-40 hidden md:flex">
+<div class="mb-8 px-2">
+<div class="flex items-center gap-3 mb-1">
+<div class="w-10 h-10 rounded bg-primary flex items-center justify-center text-white">
+<span class="material-symbols-outlined" data-icon="corporate_fare">corporate_fare</span>
+</div>
+<div>
+<p class="font-bold text-on-surface truncate">Acme Corp Nepal</p>
+<p class="text-body-sm text-outline">PAN: 601234567</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="text-on-surface-variant flex items-center px-4 py-3 gap-3 hover:bg-surface-container-high rounded-xl transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-body-md">Sales Overview</span>
+</a>
+<a class="bg-secondary-container text-on-secondary-container rounded-xl font-semibold flex items-center px-4 py-3 gap-3 translate-x-1 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="group" style="font-variation-settings: 'FILL' 1;">group</span>
+<span class="font-body-md">Customer Directory</span>
+</a>
+<a class="text-on-surface-variant flex items-center px-4 py-3 gap-3 hover:bg-surface-container-high rounded-xl transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="receipt_long">receipt_long</span>
+<span class="font-body-md">Invoices &amp; Billing</span>
+</a>
+<a class="text-on-surface-variant flex items-center px-4 py-3 gap-3 hover:bg-surface-container-high rounded-xl transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="request_quote">request_quote</span>
+<span class="font-body-md">Quotations</span>
+</a>
+<a class="text-on-surface-variant flex items-center px-4 py-3 gap-3 hover:bg-surface-container-high rounded-xl transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="font-body-md">Financial Reports</span>
+</a>
+</nav>
+<button class="mt-4 mb-8 bg-primary text-on-primary w-full py-3 rounded-xl font-bold flex items-center justify-center gap-2 shadow-sm active:scale-95 transition-transform">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+                New Sale
+            </button>
+<div class="border-t border-outline-variant pt-4 space-y-1">
+<a class="text-on-surface-variant flex items-center px-4 py-2 gap-3 hover:bg-surface-container-high rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="settings">settings</span>
+<span class="text-body-md">Settings</span>
+</a>
+<a class="text-on-surface-variant flex items-center px-4 py-2 gap-3 hover:bg-surface-container-high rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="contact_support">contact_support</span>
+<span class="text-body-md">Support</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 md:ml-72 p-margin-desktop bg-surface min-w-0">
+<!-- Header Section -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+<div>
+<h2 class="font-display-md text-display-md text-primary flex items-center gap-2">
+                        Customer Directory <span class="text-outline">/ ग्राहक डाइरेक्टरी</span>
+</h2>
+<p class="text-on-surface-variant mt-1">Manage organization stakeholders and financial profiles.</p>
+</div>
+<div class="flex flex-wrap gap-3">
+<button class="px-4 py-2 border border-outline-variant rounded-lg text-primary font-semibold flex items-center gap-2 hover:bg-surface-container hover:border-secondary transition-all">
+<span class="material-symbols-outlined text-[20px]" data-icon="upload">upload</span>
+                        Import Bulk
+                    </button>
+<button class="px-4 py-2 border border-outline-variant rounded-lg text-primary font-semibold flex items-center gap-2 hover:bg-surface-container hover:border-secondary transition-all">
+<span class="material-symbols-outlined text-[20px]" data-icon="download">download</span>
+                        Export CSV
+                    </button>
+<button class="px-5 py-2 bg-secondary text-white rounded-lg font-bold flex items-center gap-2 shadow-md hover:brightness-110 active:scale-[0.98] transition-all">
+<span class="material-symbols-outlined text-[20px]" data-icon="person_add">person_add</span>
+                        Add New Customer
+                    </button>
+</div>
+</div>
+<!-- KPI Summary Cards -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+<div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant shadow-sm flex flex-col gap-2">
+<div class="flex justify-between items-start">
+<span class="text-on-surface-variant font-semibold">Total Customers / जम्मा ग्राहक</span>
+<div class="p-2 bg-primary-container/10 rounded-lg text-primary">
+<span class="material-symbols-outlined" data-icon="groups">groups</span>
+</div>
+</div>
+<span class="text-3xl font-bold text-on-surface font-data-number">1,248</span>
+<span class="text-body-sm text-green-600 flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]" data-icon="trending_up">trending_up</span>
+                        +12% vs last month
+                    </span>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant shadow-sm flex flex-col gap-2">
+<div class="flex justify-between items-start">
+<span class="text-on-surface-variant font-semibold">Active Debtors / सक्रिय ऋणी</span>
+<div class="p-2 bg-error-container/20 rounded-lg text-error">
+<span class="material-symbols-outlined" data-icon="account_balance">account_balance</span>
+</div>
+</div>
+<span class="text-3xl font-bold text-on-surface font-data-number">342</span>
+<span class="text-body-sm text-on-surface-variant">27% of total directory</span>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant shadow-sm flex flex-col gap-2">
+<div class="flex justify-between items-start">
+<span class="text-on-surface-variant font-semibold">Total Outstanding / कुल बाँकी</span>
+<div class="p-2 bg-secondary-container/20 rounded-lg text-secondary">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+</div>
+</div>
+<div class="flex items-baseline gap-1">
+<span class="text-on-surface-variant text-lg">NPR</span>
+<span class="text-3xl font-bold text-on-surface font-data-number">4,821,500.00</span>
+</div>
+<span class="text-body-sm text-error flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]" data-icon="warning">warning</span>
+                        12 Overdue Invoices
+                    </span>
+</div>
+</div>
+<!-- Table Section with Filters -->
+<div class="bg-white rounded-xl border border-outline-variant shadow-sm overflow-hidden flex flex-col">
+<!-- Toolbar -->
+<div class="p-4 border-b border-outline-variant flex flex-col md:flex-row justify-between gap-4 bg-surface-container-low/30">
+<div class="flex flex-1 gap-4">
+<div class="relative flex-1 max-w-md">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline" data-icon="search">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-surface-container-lowest border border-outline-variant rounded-lg focus:ring-2 focus:ring-secondary focus:border-secondary outline-none transition-all" placeholder="Search by name, PAN, or area..." type="text"/>
+</div>
+<div class="flex gap-2">
+<select class="px-3 py-2 bg-surface-container-lowest border border-outline-variant rounded-lg text-on-surface focus:ring-2 focus:ring-secondary outline-none">
+<option>All Categories</option>
+<option>Wholesale</option>
+<option>Retail</option>
+</select>
+<select class="px-3 py-2 bg-surface-container-lowest border border-outline-variant rounded-lg text-on-surface focus:ring-2 focus:ring-secondary outline-none">
+<option>All Areas</option>
+<option>Kathmandu</option>
+<option>Pokhara</option>
+<option>Butwal</option>
+</select>
+</div>
+</div>
+<div class="flex items-center gap-2 text-on-surface-variant text-body-sm px-2">
+<span>Showing 1-10 of 1,248</span>
+</div>
+</div>
+<!-- Data Table -->
+<div class="overflow-x-auto custom-scrollbar">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low/50 text-on-surface-variant uppercase text-[11px] font-bold tracking-wider">
+<th class="px-6 py-4 border-b border-outline-variant">Customer Name / ग्राहकको नाम</th>
+<th class="px-6 py-4 border-b border-outline-variant">PAN Number</th>
+<th class="px-6 py-4 border-b border-outline-variant">Location / ठेगाना</th>
+<th class="px-6 py-4 border-b border-outline-variant">Category</th>
+<th class="px-6 py-4 border-b border-outline-variant text-right">Total Sales (NPR)</th>
+<th class="px-6 py-4 border-b border-outline-variant text-right">Outstanding (NPR)</th>
+<th class="px-6 py-4 border-b border-outline-variant text-center">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/30">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-secondary/10 flex items-center justify-center text-secondary font-bold text-xs">HK</div>
+<div>
+<p class="font-bold text-primary">Himalayan Kraft Pvt. Ltd.</p>
+<p class="text-body-sm text-outline">Ref: CUST-901</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 font-data-number text-on-surface">600124982</td>
+<td class="px-6 py-4 text-on-surface">Balaju, Kathmandu</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 rounded bg-blue-100 text-blue-700 text-[10px] font-bold uppercase">Wholesale</span>
+</td>
+<td class="px-6 py-4 text-right font-data-number font-semibold">1,240,500.00</td>
+<td class="px-6 py-4 text-right font-data-number font-bold text-error">45,000.00</td>
+<td class="px-6 py-4">
+<div class="flex justify-center gap-2">
+<button class="p-1 text-on-surface-variant hover:text-secondary"><span class="material-symbols-outlined text-[18px]" data-icon="edit">edit</span></button>
+<button class="p-1 text-on-surface-variant hover:text-primary"><span class="material-symbols-outlined text-[18px]" data-icon="visibility">visibility</span></button>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="bg-surface-container-lowest hover:bg-surface-container-low transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-secondary/10 flex items-center justify-center text-secondary font-bold text-xs">NS</div>
+<div>
+<p class="font-bold text-primary">Namaste Supermarket</p>
+<p class="text-body-sm text-outline">Ref: CUST-442</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 font-data-number text-on-surface">301452901</td>
+<td class="px-6 py-4 text-on-surface">Lakeside, Pokhara</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 rounded bg-green-100 text-green-700 text-[10px] font-bold uppercase">Retail</span>
+</td>
+<td class="px-6 py-4 text-right font-data-number font-semibold">89,200.00</td>
+<td class="px-6 py-4 text-right font-data-number font-bold text-on-surface-variant">0.00</td>
+<td class="px-6 py-4">
+<div class="flex justify-center gap-2">
+<button class="p-1 text-on-surface-variant hover:text-secondary"><span class="material-symbols-outlined text-[18px]" data-icon="edit">edit</span></button>
+<button class="p-1 text-on-surface-variant hover:text-primary"><span class="material-symbols-outlined text-[18px]" data-icon="visibility">visibility</span></button>
+</div>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-secondary/10 flex items-center justify-center text-secondary font-bold text-xs">BP</div>
+<div>
+<p class="font-bold text-primary">Birat Polychem Ltd.</p>
+<p class="text-body-sm text-outline">Ref: CUST-112</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 font-data-number text-on-surface">602331445</td>
+<td class="px-6 py-4 text-on-surface">Industrial Area, Biratnagar</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 rounded bg-blue-100 text-blue-700 text-[10px] font-bold uppercase">Wholesale</span>
+</td>
+<td class="px-6 py-4 text-right font-data-number font-semibold">4,102,900.00</td>
+<td class="px-6 py-4 text-right font-data-number font-bold text-error">210,450.00</td>
+<td class="px-6 py-4">
+<div class="flex justify-center gap-2">
+<button class="p-1 text-on-surface-variant hover:text-secondary"><span class="material-symbols-outlined text-[18px]" data-icon="edit">edit</span></button>
+<button class="p-1 text-on-surface-variant hover:text-primary"><span class="material-symbols-outlined text-[18px]" data-icon="visibility">visibility</span></button>
+</div>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="bg-surface-container-lowest hover:bg-surface-container-low transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-secondary/10 flex items-center justify-center text-secondary font-bold text-xs">RS</div>
+<div>
+<p class="font-bold text-primary">Ram &amp; Sons Traders</p>
+<p class="text-body-sm text-outline">Ref: CUST-883</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 font-data-number text-on-surface">302119056</td>
+<td class="px-6 py-4 text-on-surface">Main Road, Butwal</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 rounded bg-green-100 text-green-700 text-[10px] font-bold uppercase">Retail</span>
+</td>
+<td class="px-6 py-4 text-right font-data-number font-semibold">156,000.00</td>
+<td class="px-6 py-4 text-right font-data-number font-bold text-on-surface-variant">0.00</td>
+<td class="px-6 py-4">
+<div class="flex justify-center gap-2">
+<button class="p-1 text-on-surface-variant hover:text-secondary"><span class="material-symbols-outlined text-[18px]" data-icon="edit">edit</span></button>
+<button class="p-1 text-on-surface-variant hover:text-primary"><span class="material-symbols-outlined text-[18px]" data-icon="visibility">visibility</span></button>
+</div>
+</td>
+</tr>
+<!-- Row 5 -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-secondary/10 flex items-center justify-center text-secondary font-bold text-xs">YE</div>
+<div>
+<p class="font-bold text-primary">Yeti Electronics</p>
+<p class="text-body-sm text-outline">Ref: CUST-205</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 font-data-number text-on-surface">609872110</td>
+<td class="px-6 py-4 text-on-surface">New Road, Kathmandu</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 rounded bg-green-100 text-green-700 text-[10px] font-bold uppercase">Retail</span>
+</td>
+<td class="px-6 py-4 text-right font-data-number font-semibold">945,000.00</td>
+<td class="px-6 py-4 text-right font-data-number font-bold text-error">12,500.00</td>
+<td class="px-6 py-4">
+<div class="flex justify-center gap-2">
+<button class="p-1 text-on-surface-variant hover:text-secondary"><span class="material-symbols-outlined text-[18px]" data-icon="edit">edit</span></button>
+<button class="p-1 text-on-surface-variant hover:text-primary"><span class="material-symbols-outlined text-[18px]" data-icon="visibility">visibility</span></button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination Footer -->
+<div class="p-4 bg-surface-container-low/30 border-t border-outline-variant flex flex-col md:flex-row justify-between items-center gap-4">
+<div class="text-body-sm text-on-surface-variant">
+                        Page <span class="font-bold text-on-surface">1</span> of 125
+                    </div>
+<div class="flex gap-1">
+<button class="w-10 h-10 flex items-center justify-center rounded-lg border border-outline-variant hover:bg-white text-on-surface-variant disabled:opacity-50" disabled="">
+<span class="material-symbols-outlined" data-icon="chevron_left">chevron_left</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg bg-secondary text-white font-bold">1</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg border border-outline-variant hover:bg-white text-on-surface">2</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg border border-outline-variant hover:bg-white text-on-surface">3</button>
+<span class="px-2 flex items-center text-on-surface-variant">...</span>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg border border-outline-variant hover:bg-white text-on-surface">125</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg border border-outline-variant hover:bg-white text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Contextual Help / Insights -->
+<div class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="bg-primary-container/5 rounded-xl border border-primary-container/20 p-6 flex gap-4">
+<div class="p-3 bg-white rounded-lg shadow-sm h-fit">
+<span class="material-symbols-outlined text-primary" data-icon="lightbulb">lightbulb</span>
+</div>
+<div>
+<h4 class="font-bold text-primary mb-1">Accounting Insight</h4>
+<p class="text-body-sm text-on-surface-variant">You have 5 customers with balances outstanding for more than 90 days. We recommend generating 'Account Statements' and sending them via email/SMS for faster recovery.</p>
+<button class="mt-3 text-secondary font-bold text-body-sm flex items-center gap-1 hover:underline">
+                            Review Overdue Customers <span class="material-symbols-outlined text-[16px]" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</div>
+<div class="bg-surface-container-highest/20 rounded-xl border border-outline-variant p-6 flex gap-4">
+<div class="p-3 bg-white rounded-lg shadow-sm h-fit">
+<span class="material-symbols-outlined text-secondary" data-icon="verified_user">verified_user</span>
+</div>
+<div>
+<h4 class="font-bold text-on-surface mb-1">IRD Compliance Check</h4>
+<p class="text-body-sm text-on-surface-variant">All customers with transactions exceeding NPR 5,000 should have a valid PAN recorded. 98% of your directory is currently compliant with Inland Revenue Department requirements.</p>
+<button class="mt-3 text-secondary font-bold text-body-sm flex items-center gap-1 hover:underline">
+                            Download Compliance Report <span class="material-symbols-outlined text-[16px]" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- Mobile Bottom Navigation -->
+<nav class="md:hidden fixed bottom-0 left-0 right-0 bg-surface-container-lowest border-t border-outline-variant px-margin-mobile h-16 flex justify-around items-center z-50">
+<a class="flex flex-col items-center gap-1 text-on-surface-variant" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="text-[10px] font-bold">Dashboard</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-secondary" href="#">
+<span class="material-symbols-outlined" data-icon="group" style="font-variation-settings: 'FILL' 1;">group</span>
+<span class="text-[10px] font-bold">Customers</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-on-surface-variant" href="#">
+<span class="material-symbols-outlined" data-icon="receipt_long">receipt_long</span>
+<span class="text-[10px] font-bold">Invoices</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-on-surface-variant" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="text-[10px] font-bold">Settings</span>
+</a>
+</nav>
+<script>
+        // Micro-interaction for table rows
+        document.querySelectorAll('tbody tr').forEach(row => {
+            row.addEventListener('click', () => {
+                // Potential navigation to customer details
+                console.log('Navigate to customer details...');
+            });
+        });
+
+        // Search highlight effect
+        const searchInput = document.querySelector('input[type="text"]');
+        searchInput.addEventListener('focus', () => {
+            searchInput.parentElement.classList.add('scale-[1.01]');
+        });
+        searchInput.addEventListener('blur', () => {
+            searchInput.parentElement.classList.remove('scale-[1.01]');
+        });
+    </script>
+</body></html>

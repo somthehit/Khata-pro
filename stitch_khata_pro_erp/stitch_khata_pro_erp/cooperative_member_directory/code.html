@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Khata Pro - Cooperative Member Management</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;family=Noto+Sans+Devanagari:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-fixed-dim": "#92ccff",
+                        "on-primary-fixed-variant": "#28496b",
+                        "on-error-container": "#93000a",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "tertiary": "#352100",
+                        "on-secondary-container": "#004d77",
+                        "surface-dim": "#cbdbf5",
+                        "secondary-fixed": "#cce5ff",
+                        "on-surface-variant": "#43474e",
+                        "on-tertiary-fixed-variant": "#5f410b",
+                        "surface-variant": "#d3e4fe",
+                        "on-tertiary": "#ffffff",
+                        "inverse-on-surface": "#eaf1ff",
+                        "on-primary": "#ffffff",
+                        "inverse-primary": "#a9c9f2",
+                        "secondary-container": "#71c0fe",
+                        "surface-container-low": "#eff4ff",
+                        "outline": "#73777f",
+                        "on-secondary-fixed": "#001d31",
+                        "surface-tint": "#416084",
+                        "secondary": "#006397",
+                        "surface-container-high": "#dce9ff",
+                        "tertiary-container": "#513500",
+                        "background": "#f8f9ff",
+                        "on-tertiary-fixed": "#281800",
+                        "primary-fixed-dim": "#a9c9f2",
+                        "primary": "#002645",
+                        "surface-container-highest": "#d3e4fe",
+                        "on-primary-fixed": "#001d36",
+                        "primary-fixed": "#d1e4ff",
+                        "tertiary-fixed-dim": "#ecbf7e",
+                        "on-tertiary-container": "#c79e60",
+                        "primary-container": "#1a3c5e",
+                        "surface-bright": "#f8f9ff",
+                        "on-surface": "#0b1c30",
+                        "error-container": "#ffdad6",
+                        "error": "#ba1a1a",
+                        "on-secondary-fixed-variant": "#004b73",
+                        "on-primary-container": "#87a7ce",
+                        "surface": "#f8f9ff",
+                        "inverse-surface": "#213145",
+                        "on-background": "#0b1c30",
+                        "on-error": "#ffffff",
+                        "outline-variant": "#c3c6cf",
+                        "surface-container": "#e5eeff",
+                        "tertiary-fixed": "#ffddb0"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "margin-desktop": "40px",
+                        "container-max": "1440px",
+                        "margin-mobile": "16px",
+                        "unit": "4px",
+                        "gutter": "24px"
+                    },
+                    "fontFamily": {
+                        "display-md": ["Inter"],
+                        "data-number": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "label-devanagari": ["Noto Sans Devanagari", "sans-serif"],
+                        "body-sm": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "display-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "data-number": ["14px", {"lineHeight": "20px", "fontWeight": "600"}],
+                        "display-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "label-devanagari": ["14px", {"lineHeight": "22px", "fontWeight": "400"}],
+                        "body-sm": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .zebra-table tr:nth-child(even) {
+            background-color: #f1f5f9;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+        }
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 24px;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md overflow-x-hidden">
+<!-- TopNavBar -->
+<header class="bg-surface dark:bg-inverse-surface border-b border-outline-variant dark:border-outline shadow-sm docked full-width top-0 sticky z-50">
+<div class="flex justify-between items-center w-full px-margin-desktop py-unit max-w-container-max mx-auto h-16">
+<div class="flex items-center gap-6">
+<span class="text-display-md font-display-md font-bold text-primary dark:text-primary-fixed">Khata Pro</span>
+<div class="hidden md:flex items-center bg-surface-container-low px-4 py-2 rounded-full border border-outline-variant">
+<span class="material-symbols-outlined text-outline mr-2" data-icon="search">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-body-md w-64" placeholder="Search members, PAN, or accounts..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-primary font-bold border-b-2 border-primary pb-1 text-body-md">English/नेपाली</button>
+<div class="flex items-center gap-2">
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-high rounded-full transition-all">
+<span class="material-symbols-outlined" data-icon="calendar_today">calendar_today</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-high rounded-full transition-all relative">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-high rounded-full transition-all">
+<span class="material-symbols-outlined" data-icon="account_balance">account_balance</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-high rounded-full transition-all">
+<span class="material-symbols-outlined" data-icon="business_center">business_center</span>
+</button>
+</div>
+<div class="h-10 w-10 rounded-full overflow-hidden border-2 border-primary">
+<img alt="User profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAu8Ui7f_9Jtv9X_dkiQUEpIfT9mEK-Q22F_hRaBGycHueFMxhZjY8b0-C1vqBg9veSCHULxkoQRAKNwi_bKQ3elwFxZ7MXYqI0Clzvu-1BOv-BqRaCpsr5PJ8Xx9Il-84jF-zeWFJt1YCb_5kJXnGtLIf7kEijds3RbE62M1xHTpu4doNca4LVKpJCG_J6X30BKqxwWUfPaKZR1BwayCP0gXEfLophX6w632Q6LULM3NfR92CThYEzyj5P93O4aLWnrRIbqSITiE4"/>
+</div>
+</div>
+</div>
+</header>
+<!-- SideNavBar -->
+<aside class="h-screen w-64 fixed left-0 top-0 z-40 overflow-y-auto bg-surface-container-low dark:bg-surface-container-lowest border-r border-outline-variant dark:border-outline pt-20">
+<div class="flex flex-col h-full p-unit gap-2">
+<div class="px-4 mb-6">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-primary flex items-center justify-center text-white font-bold text-xl">K</div>
+<div>
+<p class="text-on-surface font-bold text-body-md">Khata Pro ERP</p>
+<p class="text-on-surface-variant text-body-sm">PAN: 601234567</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-variant rounded-xl transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="account_balance_wallet">account_balance_wallet</span>
+<span class="text-label-devanagari font-label-devanagari">Accounting</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-variant rounded-xl transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="receipt_long">receipt_long</span>
+<span class="text-label-devanagari font-label-devanagari">Sales</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-variant rounded-xl transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+<span class="text-label-devanagari font-label-devanagari">Inventory</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-variant rounded-xl transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="gavel">gavel</span>
+<span class="text-label-devanagari font-label-devanagari">Tax</span>
+</a>
+<!-- Active Tab -->
+<a class="flex items-center gap-3 px-4 py-3 bg-secondary-container text-on-secondary-container font-bold rounded-xl translate-x-1 duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="groups">groups</span>
+<span class="text-label-devanagari font-label-devanagari">Cooperative</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-variant rounded-xl transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+<span class="text-label-devanagari font-label-devanagari">Payroll</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-variant rounded-xl transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="text-label-devanagari font-label-devanagari">Reports</span>
+</a>
+</nav>
+<div class="mt-auto space-y-1 pb-4">
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-variant rounded-xl transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="text-label-devanagari font-label-devanagari">Settings</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-variant rounded-xl transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="contact_support">contact_support</span>
+<span class="text-label-devanagari font-label-devanagari">Support</span>
+</a>
+</div>
+</div>
+</aside>
+<!-- Main Canvas -->
+<main class="ml-64 p-margin-desktop">
+<div class="max-w-container-max mx-auto space-y-8">
+<!-- Page Header -->
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+<div>
+<h1 class="text-display-lg font-display-lg text-primary">सदस्य व्यवस्थापन (Member Management)</h1>
+<p class="text-on-surface-variant text-body-lg">Manage your cooperative members, shares, and savings efficiently.</p>
+</div>
+<button class="flex items-center gap-2 bg-primary text-white px-6 py-3 rounded-xl hover:opacity-90 transition-transform active:scale-95 shadow-md">
+<span class="material-symbols-outlined" data-icon="person_add">person_add</span>
+<span class="font-bold">सहकारी सदस्य थप्नुहोस्</span>
+</button>
+</div>
+<!-- Summary KPI Bento Grid -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter">
+<div class="bg-white p-6 rounded-2xl border border-outline-variant shadow-sm flex flex-col justify-between">
+<div>
+<span class="text-on-surface-variant text-label-devanagari">Total Share Capital</span>
+<div class="flex items-baseline gap-2 mt-1">
+<span class="text-display-md font-bold">रु. 1,24,50,000</span>
+<span class="text-green-600 text-body-sm flex items-center font-bold">
+<span class="material-symbols-outlined text-xs" data-icon="trending_up">trending_up</span> 12%
+                            </span>
+</div>
+</div>
+<div class="mt-4 h-1 bg-surface-container rounded-full overflow-hidden">
+<div class="w-3/4 h-full bg-primary"></div>
+</div>
+</div>
+<div class="bg-white p-6 rounded-2xl border border-outline-variant shadow-sm flex flex-col justify-between">
+<div>
+<span class="text-on-surface-variant text-label-devanagari">Total Deposits</span>
+<div class="flex items-baseline gap-2 mt-1">
+<span class="text-display-md font-bold">रु. 4,85,20,500</span>
+<span class="text-green-600 text-body-sm flex items-center font-bold">
+<span class="material-symbols-outlined text-xs" data-icon="trending_up">trending_up</span> 8.5%
+                            </span>
+</div>
+</div>
+<div class="mt-4 h-1 bg-surface-container rounded-full overflow-hidden">
+<div class="w-1/2 h-full bg-secondary"></div>
+</div>
+</div>
+<div class="bg-white p-6 rounded-2xl border border-outline-variant shadow-sm flex flex-col justify-between">
+<div>
+<span class="text-on-surface-variant text-label-devanagari">Active Loan Members</span>
+<div class="flex items-baseline gap-2 mt-1">
+<span class="text-display-md font-bold">412 Members</span>
+</div>
+</div>
+<div class="mt-4 flex -space-x-2">
+<img alt="m1" class="w-8 h-8 rounded-full border-2 border-white" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAYohIzMTMW4Ayok8S-g8do6GAdmVsAzmMu19i-tSpwPZj1EX1fhe8gl33aTmo0uiw1gwDchtxI6kLtQd_44p2ymMI362ZfKFf9YZILsOxS_XEHpgktXN2_K7Rr6LVtDIva-4ldKPL7NqSLiFbJntk73WFekFP_l1aHN-613-PiLvZRz3rlnaIUHlaPEQdmd8jq08Z6JV9oOj5Psr4Cx9Yrt-lPGg8Byhj-2JFkyGpf7R-ImRFzYz_nQByCaxznhjmwkGs7Lftq5RE"/>
+<img alt="m2" class="w-8 h-8 rounded-full border-2 border-white" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBHqZCy8h3T5h6nrY4qa0bw1mTPq4CHD3Kwy8VYrlotme8wL_fk4XikM4kiEbxXMxoRVokVrYj0XNWrMmuA6x3cuDGU-IH79eXBPShZNPSTPWe__WpuNWI-61eufYYQuIr-6PXvAzeJmtfiAQXd5Nm3vyRi0YlwNw_RHNlj1sWZDPhXvdK1PUbyCpJjobEYYJlzXLRE0N5vbAUhqv4DDoGQdxkPtHqCZrUDVxTS-bYxGct2H6P3odZ0jXQPTHif51EjV4vwQCeS8U0"/>
+<img alt="m3" class="w-8 h-8 rounded-full border-2 border-white" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBg1Q1MvkHRKVNkAELh-s73l7N9FFYivP1OJZ-w8PqBSGX4pk_E0EHgDOLHnCC-nKEKYohVecIVPXsg0vLZTaSd0BiTgUKFxrH8IpbMEP_eUrdPZ_tYEqKzNbQ_SJagYXYa3Ptuh_MG5mlRSoqu8QtTLgcyZNf1LxyDECVvEaj1Q7l4jzHcAL7nVu2s5yJSOgVob7NCG6cCe5ZkJ6p6m5VBfB3zymBKzEHSpssFuiA8LHEA0JgCcGJWjtmsOAVrAyUQSK8Lr33t93w"/>
+<div class="w-8 h-8 rounded-full border-2 border-white bg-surface-container-highest flex items-center justify-center text-[10px] font-bold">+409</div>
+</div>
+</div>
+<div class="bg-primary-container p-6 rounded-2xl shadow-sm text-on-primary-container flex flex-col justify-between">
+<div>
+<span class="text-on-primary-container text-label-devanagari opacity-80">Pending Approvals</span>
+<div class="text-display-md font-bold mt-1">14 Applications</div>
+</div>
+<button class="mt-4 text-left font-bold text-body-md hover:underline flex items-center gap-1">
+                        Review Now <span class="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Filters and Search -->
+<div class="bg-white p-4 rounded-xl border border-outline-variant flex flex-wrap items-center gap-4">
+<div class="flex items-center gap-2">
+<span class="text-body-md font-bold">Filter by:</span>
+<select class="rounded-lg border-outline-variant focus:ring-primary focus:border-primary text-body-md py-1 px-3">
+<option>All Member Groups</option>
+<option>Agriculture Group</option>
+<option>Small Business Group</option>
+<option>Savings Group A</option>
+</select>
+</div>
+<div class="flex items-center gap-2">
+<select class="rounded-lg border-outline-variant focus:ring-primary focus:border-primary text-body-md py-1 px-3">
+<option>All Locations</option>
+<option>Kathmandu Metropolitan</option>
+<option>Lalitpur Metropolitan</option>
+<option>Bhaktapur Municipality</option>
+</select>
+</div>
+<div class="flex items-center gap-2">
+<select class="rounded-lg border-outline-variant focus:ring-primary focus:border-primary text-body-md py-1 px-3">
+<option>Membership Status</option>
+<option>Active</option>
+<option>Dormant</option>
+<option>Closed</option>
+</select>
+</div>
+<div class="ml-auto flex items-center gap-2">
+<button class="p-2 border border-outline-variant rounded-lg hover:bg-surface-container-low">
+<span class="material-symbols-outlined" data-icon="file_download">file_download</span>
+</button>
+<button class="p-2 border border-outline-variant rounded-lg hover:bg-surface-container-low">
+<span class="material-symbols-outlined" data-icon="print">print</span>
+</button>
+</div>
+</div>
+<!-- Members Data Table -->
+<div class="bg-white rounded-2xl border border-outline-variant shadow-sm overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left zebra-table">
+<thead class="bg-surface-container-low border-b border-outline-variant">
+<tr>
+<th class="px-6 py-4 text-on-surface-variant font-bold text-body-md">Member Details</th>
+<th class="px-6 py-4 text-on-surface-variant font-bold text-body-md">Member ID</th>
+<th class="px-6 py-4 text-on-surface-variant font-bold text-body-md">Share Balance</th>
+<th class="px-6 py-4 text-on-surface-variant font-bold text-body-md">Saving Balance</th>
+<th class="px-6 py-4 text-on-surface-variant font-bold text-body-md">Loan Status</th>
+<th class="px-6 py-4 text-on-surface-variant font-bold text-body-md text-right">Quick Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container-lowest transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<img alt="Member" class="w-10 h-10 rounded-full object-cover border border-outline-variant" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDUjhIB-wIC1TbSGbjm5t6tTa3fa7bWqV9dgjCvGTCf4USYrCa-rs0wbfjSInFo-hIrXgxCaKW1fQIUGFT669hQ-Hlxe9grdNm5U1hMsN39uEX1hwodWwZLv6Ldil6_3iiPAtjxdh1FCH0GrS2MtdTpjGMGM_IO2yT-wrVLU1rawFNpEmCukMcxXNQtZMsOi4AyDP7FDxlad7xjuGkEyJowVXvkMfFsoiCOzZPjhQ0euHVeO5ZOsArKoBhdVDGVcdRaEFivinlAN0g"/>
+<div>
+<p class="font-bold text-primary">Arjun Prasad Sharma</p>
+<p class="text-on-surface-variant text-body-sm">KTM-001 • Lalitpur-3</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 text-body-md font-data-number">M-2023-0042</td>
+<td class="px-6 py-4 text-body-md font-bold">रु. 50,000</td>
+<td class="px-6 py-4">
+<p class="text-body-md font-bold">रु. 2,45,000</p>
+<p class="text-xs text-green-600">Fixed Deposit (12%)</p>
+</td>
+<td class="px-6 py-4">
+<span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-xs font-bold uppercase">No Active Loan</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex justify-end gap-2">
+<button class="p-2 bg-surface-container rounded-lg hover:bg-primary-container hover:text-on-primary-container transition-all" title="Deposit">
+<span class="material-symbols-outlined text-sm" data-icon="account_balance_wallet">account_balance_wallet</span>
+</button>
+<button class="p-2 bg-surface-container rounded-lg hover:bg-primary-container hover:text-on-primary-container transition-all" title="Loan App">
+<span class="material-symbols-outlined text-sm" data-icon="add_card">add_card</span>
+</button>
+<button class="p-2 bg-surface-container rounded-lg hover:bg-primary-container hover:text-on-primary-container transition-all" title="Ledger">
+<span class="material-symbols-outlined text-sm" data-icon="menu_book">menu_book</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container-lowest transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<img alt="Member" class="w-10 h-10 rounded-full object-cover border border-outline-variant" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDJPJAKB60pqojQovC-5kGD1_XhPByOKcJTlGwdPHOZphcElry_B4_kA8wCJgnkdQrmoYcBnV0B5HlfCDWfU540ZfB_PRqN8bSQiWdMikFyKOGJYkEuycf_eUKwh_AN8CK--9NEJZ9m4t7KKcoGftmIoENQAyzq3vmGkbs8fl7jtx1u7QeUYCjfGz6ia5IvD0EiwcCLfOCG2jj6I3vzru_Br_fcvzDMLuqkvsSKwA9RyHujBGwsiXVMIrN6cuGZ2NdLEYz_MH3e1Cw"/>
+<div>
+<p class="font-bold text-primary">Sita Kumari Mahat</p>
+<p class="text-on-surface-variant text-body-sm">KTM-005 • Bhaktapur-12</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 text-body-md font-data-number">M-2023-0105</td>
+<td class="px-6 py-4 text-body-md font-bold">रु. 25,000</td>
+<td class="px-6 py-4">
+<p class="text-body-md font-bold">रु. 85,200</p>
+<p class="text-xs text-on-surface-variant">Savings Account</p>
+</td>
+<td class="px-6 py-4">
+<div class="flex flex-col gap-1">
+<span class="px-3 py-1 bg-amber-100 text-amber-700 rounded-full text-xs font-bold uppercase w-fit">Active Loan</span>
+<p class="text-xs text-on-surface-variant">Bal: रु. 1,40,000</p>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex justify-end gap-2">
+<button class="p-2 bg-surface-container rounded-lg hover:bg-primary-container hover:text-on-primary-container transition-all" title="Deposit">
+<span class="material-symbols-outlined text-sm" data-icon="account_balance_wallet">account_balance_wallet</span>
+</button>
+<button class="p-2 bg-surface-container rounded-lg hover:bg-primary-container hover:text-on-primary-container transition-all" title="Loan App">
+<span class="material-symbols-outlined text-sm" data-icon="add_card">add_card</span>
+</button>
+<button class="p-2 bg-surface-container rounded-lg hover:bg-primary-container hover:text-on-primary-container transition-all" title="Ledger">
+<span class="material-symbols-outlined text-sm" data-icon="menu_book">menu_book</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container-lowest transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<img alt="Member" class="w-10 h-10 rounded-full object-cover border border-outline-variant" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDoIai1V0qJGf1gezyOlHdC7QgNEJP2uuO9XYfke48QIT3fEy5IhWWZdhQWQ0lWEZs_C6S89VQix-355pXI8t3mI8WeOmJhqGiGG1kVjePhsAt6K3insFAPk_uJc75JH_edpWc0DD2RCmkfSjTiTZofUBVPFlYrYaHzBHT7_MwnO5MCedxC0p7dOIJhzzcVE9X6etinlIMpsWQewDRJNtsklzzyCTRdbzHLCiMEFwtw3hKjN9jVS7ZMv_K7L8lZcnnbcLUk8YrNyhA"/>
+<div>
+<p class="font-bold text-primary">Ramesh Bahadur Thapa</p>
+<p class="text-on-surface-variant text-body-sm">KTM-012 • Koteshwor</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 text-body-md font-data-number">M-2023-0214</td>
+<td class="px-6 py-4 text-body-md font-bold">रु. 1,00,000</td>
+<td class="px-6 py-4">
+<p class="text-body-md font-bold">रु. 12,40,000</p>
+<p class="text-xs text-green-600">Premium Savings (8%)</p>
+</td>
+<td class="px-6 py-4">
+<span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-xs font-bold uppercase">No Active Loan</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex justify-end gap-2">
+<button class="p-2 bg-surface-container rounded-lg hover:bg-primary-container hover:text-on-primary-container transition-all" title="Deposit">
+<span class="material-symbols-outlined text-sm" data-icon="account_balance_wallet">account_balance_wallet</span>
+</button>
+<button class="p-2 bg-surface-container rounded-lg hover:bg-primary-container hover:text-on-primary-container transition-all" title="Loan App">
+<span class="material-symbols-outlined text-sm" data-icon="add_card">add_card</span>
+</button>
+<button class="p-2 bg-surface-container rounded-lg hover:bg-primary-container hover:text-on-primary-container transition-all" title="Ledger">
+<span class="material-symbols-outlined text-sm" data-icon="menu_book">menu_book</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-surface-container-lowest transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<img alt="Member" class="w-10 h-10 rounded-full object-cover border border-outline-variant" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDMBlAesFlIQUS42cP_gZl5KgHdTAmZj-njiHkqmuDOIX38b6HNEV-4iik7ylPcKnb7bmZNtq9MXUYicQo4yCyULR3s9wRNPJaonjnwoOnfFTS03f_tKBHRLApdXcZhrZMUgvTSDp-1sP3smqjxW_h_jdCBipsLOhka_6qKPZ1pz4IWNKUh-b7JY_5bbECzt5HXKn5F3UtpvMEWnqpdg_EoSIDXyOdHkpneSydumxWFNplMYKufMqdozlCccrxUk_OsIM79SRl3cdw"/>
+<div>
+<p class="font-bold text-primary">Sunita Devi Yadav</p>
+<p class="text-on-surface-variant text-body-sm">KTM-019 • Tinkune</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 text-body-md font-data-number">M-2023-0309</td>
+<td class="px-6 py-4 text-body-md font-bold">रु. 10,000</td>
+<td class="px-6 py-4">
+<p class="text-body-md font-bold">रु. 14,000</p>
+<p class="text-xs text-on-surface-variant">Daily Savings</p>
+</td>
+<td class="px-6 py-4">
+<div class="flex flex-col gap-1">
+<span class="px-3 py-1 bg-red-100 text-red-700 rounded-full text-xs font-bold uppercase w-fit">Loan Overdue</span>
+<p class="text-xs text-error font-bold">रु. 22,500 Late</p>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex justify-end gap-2">
+<button class="p-2 bg-surface-container rounded-lg hover:bg-primary-container hover:text-on-primary-container transition-all" title="Deposit">
+<span class="material-symbols-outlined text-sm" data-icon="account_balance_wallet">account_balance_wallet</span>
+</button>
+<button class="p-2 bg-surface-container rounded-lg hover:bg-primary-container hover:text-on-primary-container transition-all" title="Loan App">
+<span class="material-symbols-outlined text-sm" data-icon="add_card">add_card</span>
+</button>
+<button class="p-2 bg-surface-container rounded-lg hover:bg-primary-container hover:text-on-primary-container transition-all" title="Ledger">
+<span class="material-symbols-outlined text-sm" data-icon="menu_book">menu_book</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination -->
+<div class="px-6 py-4 border-t border-outline-variant flex items-center justify-between bg-surface-container-low">
+<p class="text-body-sm text-on-surface-variant">Showing 1 to 4 of 1,240 members</p>
+<div class="flex gap-2">
+<button class="p-2 border border-outline-variant rounded-lg hover:bg-white disabled:opacity-50" disabled="">
+<span class="material-symbols-outlined text-sm" data-icon="chevron_left">chevron_left</span>
+</button>
+<button class="px-4 py-2 bg-primary text-white rounded-lg text-body-sm font-bold">1</button>
+<button class="px-4 py-2 hover:bg-white border border-transparent hover:border-outline-variant rounded-lg text-body-sm">2</button>
+<button class="px-4 py-2 hover:bg-white border border-transparent hover:border-outline-variant rounded-lg text-body-sm">3</button>
+<span class="px-4 py-2">...</span>
+<button class="px-4 py-2 hover:bg-white border border-transparent hover:border-outline-variant rounded-lg text-body-sm">310</button>
+<button class="p-2 border border-outline-variant rounded-lg hover:bg-white">
+<span class="material-symbols-outlined text-sm" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Bottom Section: Quick Stats and Insights -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<div class="bg-white p-6 rounded-2xl border border-outline-variant flex gap-4 items-center">
+<div class="w-12 h-12 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container">
+<span class="material-symbols-outlined" data-icon="history_edu">history_edu</span>
+</div>
+<div>
+<p class="text-body-sm text-on-surface-variant">New Members This Month</p>
+<p class="text-display-md font-bold">24 Members</p>
+</div>
+</div>
+<div class="bg-white p-6 rounded-2xl border border-outline-variant flex gap-4 items-center">
+<div class="w-12 h-12 rounded-full bg-tertiary-container flex items-center justify-center text-on-tertiary-container">
+<span class="material-symbols-outlined" data-icon="monitoring">monitoring</span>
+</div>
+<div>
+<p class="text-body-sm text-on-surface-variant">Active Loan Recovery Rate</p>
+<p class="text-display-md font-bold">94.2%</p>
+</div>
+</div>
+<div class="bg-white p-6 rounded-2xl border border-outline-variant flex gap-4 items-center">
+<div class="w-12 h-12 rounded-full bg-error-container flex items-center justify-center text-on-error-container">
+<span class="material-symbols-outlined" data-icon="priority_high">priority_high</span>
+</div>
+<div>
+<p class="text-body-sm text-on-surface-variant">Action Required</p>
+<p class="text-display-md font-bold">8 Alerts</p>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Floating Action Button - Only for Primary Action -->
+<div class="fixed bottom-8 right-8 z-50">
+<button class="bg-primary text-white w-14 h-14 rounded-full flex items-center justify-center shadow-xl hover:scale-110 active:scale-95 transition-all duration-200">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+</button>
+</div>
+<script>
+        // Simple interactive feedback for action buttons
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const icon = this.querySelector('.material-symbols-outlined');
+                if (icon) {
+                    icon.style.transform = 'scale(1.2)';
+                    setTimeout(() => icon.style.transform = 'scale(1)', 200);
+                }
+            });
+        });
+
+        // Search bar animation on focus
+        const searchInput = document.querySelector('input[type="text"]');
+        searchInput.addEventListener('focus', () => {
+            searchInput.parentElement.classList.add('border-primary', 'shadow-md');
+        });
+        searchInput.addEventListener('blur', () => {
+            searchInput.parentElement.classList.remove('border-primary', 'shadow-md');
+        });
+    </script>
+</body></html>

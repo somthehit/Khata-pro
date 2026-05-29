@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Sales Register | Khata Pro</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&amp;family=Noto+Sans:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface": "#f8f9ff",
+                      "on-tertiary": "#ffffff",
+                      "error": "#ba1a1a",
+                      "outline": "#73777f",
+                      "tertiary-fixed": "#ffddb0",
+                      "on-tertiary-fixed-variant": "#5f410b",
+                      "on-surface-variant": "#43474e",
+                      "tertiary-fixed-dim": "#ecbf7e",
+                      "surface-container-high": "#dce9ff",
+                      "surface-dim": "#cbdbf5",
+                      "on-tertiary-fixed": "#281800",
+                      "inverse-primary": "#a9c9f2",
+                      "primary": "#002645",
+                      "outline-variant": "#c3c6cf",
+                      "surface-bright": "#f8f9ff",
+                      "on-primary": "#ffffff",
+                      "on-surface": "#0b1c30",
+                      "secondary-fixed": "#cce5ff",
+                      "on-secondary-fixed": "#001d31",
+                      "on-primary-container": "#87a7ce",
+                      "inverse-surface": "#213145",
+                      "surface-container-low": "#eff4ff",
+                      "on-secondary": "#ffffff",
+                      "on-primary-fixed-variant": "#28496b",
+                      "surface-container": "#e5eeff",
+                      "on-background": "#0b1c30",
+                      "secondary-container": "#71c0fe",
+                      "inverse-on-surface": "#eaf1ff",
+                      "surface-container-highest": "#d3e4fe",
+                      "error-container": "#ffdad6",
+                      "tertiary": "#352100",
+                      "primary-fixed": "#d1e4ff",
+                      "secondary": "#006397",
+                      "primary-fixed-dim": "#a9c9f2",
+                      "tertiary-container": "#513500",
+                      "on-tertiary-container": "#c79e60",
+                      "on-secondary-fixed-variant": "#004b73",
+                      "on-primary-fixed": "#001d36",
+                      "on-error": "#ffffff",
+                      "on-error-container": "#93000a",
+                      "surface-container-lowest": "#ffffff",
+                      "primary-container": "#1a3c5e",
+                      "on-secondary-container": "#004d77",
+                      "surface-tint": "#416084",
+                      "surface-variant": "#d3e4fe",
+                      "secondary-fixed-dim": "#92ccff",
+                      "background": "#f8f9ff"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "unit": "4px",
+                      "margin-mobile": "16px",
+                      "margin-desktop": "40px",
+                      "container-max": "1440px",
+                      "gutter": "24px"
+              },
+              "fontFamily": {
+                      "display-md": ["Inter"],
+                      "body-md": ["Inter"],
+                      "body-lg": ["Inter"],
+                      "label-devanagari": ["Noto Sans"],
+                      "display-lg": ["Inter"],
+                      "body-sm": ["Inter"],
+                      "data-number": ["Inter"]
+              },
+              "fontSize": {
+                      "display-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "label-devanagari": ["14px", {"lineHeight": "22px", "fontWeight": "400"}],
+                      "display-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "body-sm": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                      "data-number": ["14px", {"lineHeight": "20px", "fontWeight": "600"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="bg-surface font-body-md text-on-surface antialiased">
+<!-- SideNavBar -->
+<aside class="bg-primary dark:bg-primary-container text-on-primary dark:text-on-primary-container h-screen w-64 fixed left-0 top-0 shadow-md flex flex-col py-4 z-[60]">
+<div class="px-6 mb-8">
+<h1 class="font-display-md text-display-md font-bold text-on-primary dark:text-on-primary-container leading-none">Khata Pro</h1>
+<p class="text-body-sm opacity-70 mt-1">PAN: 606000000</p>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center px-4 py-2 text-on-primary/80 hover:text-on-primary hover:bg-primary-fixed-variant/20 rounded-lg mx-2 my-1 transition-colors" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="dashboard">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center px-4 py-2 text-on-primary/80 hover:text-on-primary hover:bg-primary-fixed-variant/20 rounded-lg mx-2 my-1 transition-colors" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="account_balance">account_balance</span>
+<span>Accounting</span>
+</a>
+<a class="flex items-center px-4 py-2 bg-secondary-container text-on-secondary-container font-bold rounded-lg mx-2 my-1" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="receipt_long">receipt_long</span>
+<span>Sales</span>
+</a>
+<a class="flex items-center px-4 py-2 text-on-primary/80 hover:text-on-primary hover:bg-primary-fixed-variant/20 rounded-lg mx-2 my-1 transition-colors" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="inventory_2">inventory_2</span>
+<span>Inventory</span>
+</a>
+<a class="flex items-center px-4 py-2 text-on-primary/80 hover:text-on-primary hover:bg-primary-fixed-variant/20 rounded-lg mx-2 my-1 transition-colors" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="account_balance_wallet">account_balance_wallet</span>
+<span>Tax</span>
+</a>
+<a class="flex items-center px-4 py-2 text-on-primary/80 hover:text-on-primary hover:bg-primary-fixed-variant/20 rounded-lg mx-2 my-1 transition-colors" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="groups">groups</span>
+<span>Cooperative</span>
+</a>
+<a class="flex items-center px-4 py-2 text-on-primary/80 hover:text-on-primary hover:bg-primary-fixed-variant/20 rounded-lg mx-2 my-1 transition-colors" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="payments">payments</span>
+<span>Payroll</span>
+</a>
+<a class="flex items-center px-4 py-2 text-on-primary/80 hover:text-on-primary hover:bg-primary-fixed-variant/20 rounded-lg mx-2 my-1 transition-colors" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="analytics">analytics</span>
+<span>Reports</span>
+</a>
+</nav>
+<div class="mt-auto border-t border-on-primary/10 pt-4">
+<a class="flex items-center px-4 py-2 text-on-primary/80 hover:text-on-primary hover:bg-primary-fixed-variant/20 rounded-lg mx-2 my-1 transition-colors" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="settings">settings</span>
+<span>Settings</span>
+</a>
+<a class="flex items-center px-4 py-2 text-on-primary/80 hover:text-on-primary hover:bg-primary-fixed-variant/20 rounded-lg mx-2 my-1 transition-colors" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="help">help</span>
+<span>Support</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="ml-64 min-h-screen">
+<!-- TopNavBar -->
+<header class="bg-surface dark:bg-surface-dim h-16 sticky top-0 z-50 border-b border-outline-variant dark:border-outline flex justify-between items-center w-full px-margin-desktop shadow-sm">
+<div class="flex items-center gap-6">
+<div class="relative">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 material-symbols-outlined text-outline" data-icon="search">search</span>
+<input class="pl-10 pr-4 py-1.5 bg-surface-container-low border border-outline-variant rounded-full text-body-md focus:ring-2 focus:ring-primary focus:border-primary outline-none w-64 transition-all" placeholder="Search transactions..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center bg-surface-container rounded-lg p-1">
+<button class="px-3 py-1 text-body-sm font-bold bg-primary text-on-primary rounded shadow-sm">BS</button>
+<button class="px-3 py-1 text-body-sm font-medium text-on-surface-variant hover:text-primary transition-colors">AD</button>
+</div>
+<div class="flex gap-2">
+<button class="p-2 hover:bg-surface-container-low dark:hover:bg-surface-container-highest rounded-full transition-all text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="calendar_today">calendar_today</span>
+</button>
+<button class="p-2 hover:bg-surface-container-low dark:hover:bg-surface-container-highest rounded-full transition-all text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="language">language</span>
+</button>
+<button class="p-2 relative hover:bg-surface-container-low dark:hover:bg-surface-container-highest rounded-full transition-all text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full"></span>
+</button>
+</div>
+<div class="h-8 w-px bg-outline-variant"></div>
+<div class="flex items-center gap-3 cursor-pointer group">
+<div class="text-right">
+<p class="text-body-sm font-bold">Admin User</p>
+<p class="text-[10px] text-outline">Super Admin</p>
+</div>
+<div class="w-10 h-10 rounded-full overflow-hidden border border-outline-variant group-hover:border-primary transition-colors">
+<img alt="User Profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDrPcGCKave2u-G8GvqgC7wS7Y_4v7nmR2I9z5mN6gTNN7pLAIRiSohu2BOlJrUY9tmO08lyU84VtMdC7FBnfjFVOZgo5Vkr7MZgmP9FZXKGardTioUmnw0RZUjBF8caN_j7q-XRcfREmYwHCjt_SOIxoAxuGh_1IXZDy2oq5U30FUDcwEOeD565ju_ugXt5hn5kNSJS9HxOR0VQSHVQUPsxx4RwMTs77KPg5VE0kUXo84TCXEWXHcyZoV65AQ28eYTfwVvGGjzp8U"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Register Content -->
+<div class="p-margin-desktop max-w-container-max mx-auto">
+<!-- Header Section -->
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+<div>
+<h2 class="font-display-lg text-display-lg text-primary mb-1">Sales Register / <span class="font-label-devanagari">बिक्री दर्ता</span></h2>
+<p class="text-on-surface-variant">Manage and track all customer invoices for the current fiscal period.</p>
+</div>
+<div class="flex gap-3">
+<button class="flex items-center gap-2 px-5 py-2.5 bg-surface-container-lowest border border-outline-variant text-primary font-bold rounded-xl hover:bg-surface-container transition-all active:scale-95">
+<span class="material-symbols-outlined text-[20px]" data-icon="download">download</span>
+<span>Export to Excel</span>
+</button>
+<button class="flex items-center gap-2 px-5 py-2.5 bg-primary text-on-primary font-bold rounded-xl shadow-md hover:bg-primary-container transition-all active:scale-95">
+<span class="material-symbols-outlined text-[20px]" data-icon="add">add</span>
+<span>Create Invoice</span>
+</button>
+</div>
+</div>
+<!-- Filter Bento Bar -->
+<div class="grid grid-cols-1 md:grid-cols-4 lg:grid-cols-5 gap-4 mb-8 bg-white p-5 rounded-2xl shadow-sm border border-outline-variant/30">
+<div class="flex flex-col gap-1.5">
+<label class="text-body-sm font-bold text-on-surface-variant">Date Range (BS)</label>
+<div class="relative">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 material-symbols-outlined text-outline text-[18px]" data-icon="event">event</span>
+<input class="w-full pl-10 pr-4 py-2 border border-outline-variant rounded-lg text-body-md focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none" type="text" value="2080-01-01 to 2080-12-30"/>
+</div>
+</div>
+<div class="flex flex-col gap-1.5 md:col-span-2">
+<label class="text-body-sm font-bold text-on-surface-variant">Customer Search</label>
+<div class="relative">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 material-symbols-outlined text-outline text-[18px]" data-icon="person_search">person_search</span>
+<input class="w-full pl-10 pr-4 py-2 border border-outline-variant rounded-lg text-body-md focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none" placeholder="Search by name or PAN..." type="text"/>
+</div>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="text-body-sm font-bold text-on-surface-variant">Invoice Status</label>
+<select class="w-full px-4 py-2 border border-outline-variant rounded-lg text-body-md focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none appearance-none bg-no-repeat bg-[right_0.5rem_center] bg-[length:1.5em_1.5em]" style="background-image: url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22%2373777f%22%3E%3Cpath d=%22M7 10l5 5 5-5H7z%22/%3E%3C/svg%3E');">
+<option>All Statuses</option>
+<option>Paid</option>
+<option>Partial</option>
+<option>Overdue</option>
+</select>
+</div>
+<div class="flex items-end">
+<button class="w-full py-2 bg-secondary text-on-secondary font-bold rounded-lg hover:bg-on-secondary-fixed-variant transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[18px]" data-icon="filter_list">filter_list</span>
+                        Apply Filters
+                    </button>
+</div>
+</div>
+<!-- Main Data Table Container -->
+<div class="bg-white rounded-2xl shadow-sm border border-outline-variant/30 overflow-hidden">
+<div class="overflow-x-auto custom-scrollbar">
+<table class="w-full text-left border-collapse min-w-[1000px]">
+<thead>
+<tr class="bg-surface-container-low border-b border-outline-variant">
+<th class="px-6 py-4 text-body-sm font-bold text-on-surface-variant">Date (BS)</th>
+<th class="px-6 py-4 text-body-sm font-bold text-on-surface-variant">Invoice No.</th>
+<th class="px-6 py-4 text-body-sm font-bold text-on-surface-variant">Customer Name</th>
+<th class="px-6 py-4 text-body-sm font-bold text-on-surface-variant">PAN</th>
+<th class="px-6 py-4 text-body-sm font-bold text-on-surface-variant text-right">Taxable Amt</th>
+<th class="px-6 py-4 text-body-sm font-bold text-on-surface-variant text-right">VAT (13%)</th>
+<th class="px-6 py-4 text-body-sm font-bold text-on-surface-variant text-right">Total Amount</th>
+<th class="px-6 py-4 text-body-sm font-bold text-on-surface-variant text-center">Status</th>
+<th class="px-6 py-4 text-body-sm font-bold text-on-surface-variant text-center">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/30">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container-lowest transition-colors group">
+<td class="px-6 py-3 text-body-md">2080-04-12</td>
+<td class="px-6 py-3 text-body-md font-bold text-primary">INV-00892</td>
+<td class="px-6 py-3 text-body-md">Himalayan Trading Co.</td>
+<td class="px-6 py-3 text-body-md font-data-number">301245678</td>
+<td class="px-6 py-3 text-body-md text-right font-data-number">125,400.00</td>
+<td class="px-6 py-3 text-body-md text-right font-data-number">16,302.00</td>
+<td class="px-6 py-3 text-body-md text-right font-data-number font-bold">141,702.00</td>
+<td class="px-6 py-3 text-center">
+<span class="px-2 py-1 rounded-full text-[11px] font-bold bg-green-100 text-green-800 uppercase tracking-wider">Paid</span>
+</td>
+<td class="px-6 py-3 text-center">
+<button class="p-1 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]" data-icon="more_vert">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 2 (Zebra) -->
+<tr class="bg-surface-container-lowest hover:bg-surface-container-low transition-colors group">
+<td class="px-6 py-3 text-body-md">2080-04-14</td>
+<td class="px-6 py-3 text-body-md font-bold text-primary">INV-00893</td>
+<td class="px-6 py-3 text-body-md">Arun Global Logistics</td>
+<td class="px-6 py-3 text-body-md font-data-number">606789123</td>
+<td class="px-6 py-3 text-body-md text-right font-data-number">45,000.00</td>
+<td class="px-6 py-3 text-body-md text-right font-data-number">5,850.00</td>
+<td class="px-6 py-3 text-body-md text-right font-data-number font-bold">50,850.00</td>
+<td class="px-6 py-3 text-center">
+<span class="px-2 py-1 rounded-full text-[11px] font-bold bg-error-container text-on-error-container uppercase tracking-wider">Overdue</span>
+</td>
+<td class="px-6 py-3 text-center">
+<button class="p-1 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]" data-icon="more_vert">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container-lowest transition-colors group">
+<td class="px-6 py-3 text-body-md">2080-04-15</td>
+<td class="px-6 py-3 text-body-md font-bold text-primary">INV-00894</td>
+<td class="px-6 py-3 text-body-md">Summit Tech Pvt. Ltd.</td>
+<td class="px-6 py-3 text-body-md font-data-number">302211445</td>
+<td class="px-6 py-3 text-body-md text-right font-data-number">230,000.00</td>
+<td class="px-6 py-3 text-body-md text-right font-data-number">29,900.00</td>
+<td class="px-6 py-3 text-body-md text-right font-data-number font-bold">259,900.00</td>
+<td class="px-6 py-3 text-center">
+<span class="px-2 py-1 rounded-full text-[11px] font-bold bg-tertiary-fixed text-on-tertiary-fixed-variant uppercase tracking-wider">Partial</span>
+</td>
+<td class="px-6 py-3 text-center">
+<button class="p-1 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]" data-icon="more_vert">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="bg-surface-container-lowest hover:bg-surface-container-low transition-colors group">
+<td class="px-6 py-3 text-body-md">2080-04-18</td>
+<td class="px-6 py-3 text-body-md font-bold text-primary">INV-00895</td>
+<td class="px-6 py-3 text-body-md">Koshi Supplies</td>
+<td class="px-6 py-3 text-body-md font-data-number">604433221</td>
+<td class="px-6 py-3 text-body-md text-right font-data-number">12,500.00</td>
+<td class="px-6 py-3 text-body-md text-right font-data-number">1,625.00</td>
+<td class="px-6 py-3 text-body-md text-right font-data-number font-bold">14,125.00</td>
+<td class="px-6 py-3 text-center">
+<span class="px-2 py-1 rounded-full text-[11px] font-bold bg-green-100 text-green-800 uppercase tracking-wider">Paid</span>
+</td>
+<td class="px-6 py-3 text-center">
+<button class="p-1 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]" data-icon="more_vert">more_vert</span>
+</button>
+</td>
+</tr>
+</tbody>
+<!-- Total Row -->
+<tfoot class="bg-surface-container-high border-t-2 border-primary">
+<tr class="font-bold">
+<td class="px-6 py-4 text-right text-primary" colspan="4">Totals for Selection:</td>
+<td class="px-6 py-4 text-right text-primary font-data-number">412,900.00</td>
+<td class="px-6 py-4 text-right text-primary font-data-number">53,677.00</td>
+<td class="px-6 py-4 text-right text-primary font-data-number text-[18px]">466,577.00</td>
+<td colspan="2"></td>
+</tr>
+</tfoot>
+</table>
+</div>
+<!-- Pagination Footer -->
+<div class="px-6 py-4 flex flex-col md:flex-row items-center justify-between border-t border-outline-variant gap-4 bg-white">
+<p class="text-body-sm text-on-surface-variant">
+                        Showing <span class="font-bold">1</span> to <span class="font-bold">10</span> of <span class="font-bold">482</span> transactions
+                    </p>
+<div class="flex items-center gap-2">
+<button class="w-8 h-8 flex items-center justify-center rounded-lg border border-outline-variant hover:bg-surface-container transition-colors disabled:opacity-30" disabled="">
+<span class="material-symbols-outlined text-[18px]" data-icon="chevron_left">chevron_left</span>
+</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-lg bg-primary text-on-primary font-bold">1</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-lg border border-outline-variant hover:bg-surface-container transition-colors">2</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-lg border border-outline-variant hover:bg-surface-container transition-colors">3</button>
+<span class="px-1 text-outline">...</span>
+<button class="w-8 h-8 flex items-center justify-center rounded-lg border border-outline-variant hover:bg-surface-container transition-colors">48</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-lg border border-outline-variant hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-[18px]" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+<div class="flex items-center gap-2">
+<label class="text-body-sm text-on-surface-variant">Rows per page:</label>
+<select class="px-2 py-1 border border-outline-variant rounded-lg text-body-sm outline-none">
+<option>10</option>
+<option>25</option>
+<option>50</option>
+<option>100</option>
+</select>
+</div>
+</div>
+</div>
+<!-- Dashboard Snapshot / KPI Area -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-8">
+<div class="bg-white p-6 rounded-2xl border border-outline-variant/30 shadow-sm hover:shadow-md transition-shadow">
+<div class="flex justify-between items-start mb-2">
+<span class="text-body-sm font-bold text-on-surface-variant">Total Taxable</span>
+<span class="bg-primary/10 p-2 rounded-lg text-primary material-symbols-outlined text-[20px]" data-icon="attach_money">attach_money</span>
+</div>
+<p class="text-display-md font-data-number text-primary">Rs. 1,425,800</p>
+<div class="flex items-center gap-1 mt-2">
+<span class="material-symbols-outlined text-[16px] text-green-600" data-icon="trending_up">trending_up</span>
+<span class="text-body-sm font-bold text-green-600">+12.4%</span>
+<span class="text-[10px] text-outline ml-1">vs last month</span>
+</div>
+</div>
+<div class="bg-white p-6 rounded-2xl border border-outline-variant/30 shadow-sm hover:shadow-md transition-shadow">
+<div class="flex justify-between items-start mb-2">
+<span class="text-body-sm font-bold text-on-surface-variant">Total VAT</span>
+<span class="bg-secondary/10 p-2 rounded-lg text-secondary material-symbols-outlined text-[20px]" data-icon="receipt">receipt</span>
+</div>
+<p class="text-display-md font-data-number text-primary">Rs. 185,354</p>
+<div class="flex items-center gap-1 mt-2">
+<span class="material-symbols-outlined text-[16px] text-green-600" data-icon="trending_up">trending_up</span>
+<span class="text-body-sm font-bold text-green-600">+8.1%</span>
+<span class="text-[10px] text-outline ml-1">tax liability inc.</span>
+</div>
+</div>
+<div class="bg-white p-6 rounded-2xl border border-outline-variant/30 shadow-sm hover:shadow-md transition-shadow">
+<div class="flex justify-between items-start mb-2">
+<span class="text-body-sm font-bold text-on-surface-variant">Outstanding</span>
+<span class="bg-error/10 p-2 rounded-lg text-error material-symbols-outlined text-[20px]" data-icon="pending_actions">pending_actions</span>
+</div>
+<p class="text-display-md font-data-number text-error">Rs. 242,100</p>
+<div class="flex items-center gap-1 mt-2">
+<span class="material-symbols-outlined text-[16px] text-error" data-icon="trending_down">trending_down</span>
+<span class="text-body-sm font-bold text-error">-3.2%</span>
+<span class="text-[10px] text-outline ml-1">collection speed</span>
+</div>
+</div>
+<div class="bg-white p-6 rounded-2xl border border-outline-variant/30 shadow-sm hover:shadow-md transition-shadow">
+<div class="flex justify-between items-start mb-2">
+<span class="text-body-sm font-bold text-on-surface-variant">Invoice Count</span>
+<span class="bg-tertiary-container/10 p-2 rounded-lg text-tertiary-container material-symbols-outlined text-[20px]" data-icon="description">description</span>
+</div>
+<p class="text-display-md font-data-number text-primary">482</p>
+<div class="flex items-center gap-1 mt-2">
+<span class="material-symbols-outlined text-[16px] text-green-600" data-icon="check_circle">check_circle</span>
+<span class="text-body-sm font-bold text-green-600">All Sync'd</span>
+<span class="text-[10px] text-outline ml-1">with IRD (Nepal)</span>
+</div>
+</div>
+</div>
+</div>
+</main>
+<script>
+        // Micro-interactions and effects
+        document.querySelectorAll('button, a').forEach(el => {
+            el.addEventListener('mousedown', () => {
+                el.classList.add('scale-95');
+            });
+            el.addEventListener('mouseup', () => {
+                el.classList.remove('scale-95');
+            });
+            el.addEventListener('mouseleave', () => {
+                el.classList.remove('scale-95');
+            });
+        });
+
+        // Toggle BS/AD visually (simulated logic)
+        const toggleButtons = document.querySelectorAll('.flex.items-center.bg-surface-container button');
+        toggleButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                toggleButtons.forEach(b => {
+                    b.classList.remove('bg-primary', 'text-on-primary', 'shadow-sm', 'font-bold');
+                    b.classList.add('text-on-surface-variant', 'font-medium');
+                });
+                btn.classList.add('bg-primary', 'text-on-primary', 'shadow-sm', 'font-bold');
+                btn.classList.remove('text-on-surface-variant', 'font-medium');
+            });
+        });
+    </script>
+</body></html>

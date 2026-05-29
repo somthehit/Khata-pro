@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Khata Pro - Statement of Financial Position</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Noto+Sans:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-fixed-dim": "#92ccff",
+                        "on-primary-fixed-variant": "#28496b",
+                        "on-error-container": "#93000a",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "tertiary": "#352100",
+                        "on-secondary-container": "#004d77",
+                        "surface-dim": "#cbdbf5",
+                        "secondary-fixed": "#cce5ff",
+                        "on-surface-variant": "#43474e",
+                        "on-tertiary-fixed-variant": "#5f410b",
+                        "surface-variant": "#d3e4fe",
+                        "on-tertiary": "#ffffff",
+                        "inverse-on-surface": "#eaf1ff",
+                        "on-primary": "#ffffff",
+                        "inverse-primary": "#a9c9f2",
+                        "secondary-container": "#71c0fe",
+                        "surface-container-low": "#eff4ff",
+                        "outline": "#73777f",
+                        "on-secondary-fixed": "#001d31",
+                        "surface-tint": "#416084",
+                        "secondary": "#006397",
+                        "surface-container-high": "#dce9ff",
+                        "tertiary-container": "#513500",
+                        "background": "#f8f9ff",
+                        "on-tertiary-fixed": "#281800",
+                        "primary-fixed-dim": "#a9c9f2",
+                        "primary": "#002645",
+                        "surface-container-highest": "#d3e4fe",
+                        "on-primary-fixed": "#001d36",
+                        "primary-fixed": "#d1e4ff",
+                        "tertiary-fixed-dim": "#ecbf7e",
+                        "on-tertiary-container": "#c79e60",
+                        "primary-container": "#1a3c5e",
+                        "surface-bright": "#f8f9ff",
+                        "on-surface": "#0b1c30",
+                        "error-container": "#ffdad6",
+                        "error": "#ba1a1a",
+                        "on-secondary-fixed-variant": "#004b73",
+                        "on-primary-container": "#87a7ce",
+                        "surface": "#f8f9ff",
+                        "inverse-surface": "#213145",
+                        "on-background": "#0b1c30",
+                        "on-error": "#ffffff",
+                        "outline-variant": "#c3c6cf",
+                        "surface-container": "#e5eeff",
+                        "tertiary-fixed": "#ffddb0"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "margin-desktop": "40px",
+                        "container-max": "1440px",
+                        "margin-mobile": "16px",
+                        "unit": "4px",
+                        "gutter": "24px"
+                    },
+                    "fontFamily": {
+                        "display-md": ["Inter"],
+                        "data-number": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "label-devanagari": ["Noto Sans"],
+                        "body-sm": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "display-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "data-number": ["14px", {"lineHeight": "20px", "fontWeight": "600"}],
+                        "display-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "label-devanagari": ["14px", {"lineHeight": "22px", "fontWeight": "400"}],
+                        "body-sm": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .financial-table tr:hover {
+            background-color: #f1f5f9;
+        }
+        .nfrs-border-double {
+            border-bottom: 3px double #002645;
+        }
+        @media print {
+            .no-print { display: none; }
+            .print-padding { padding: 0 !important; }
+            .sidebar { display: none; }
+            .main-content { margin-left: 0 !important; }
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md">
+<!-- SideNavBar Shell -->
+<aside class="sidebar h-screen w-64 fixed left-0 top-0 z-40 overflow-y-auto bg-surface-container-low border-r border-outline-variant flex flex-col p-unit gap-2">
+<div class="px-4 py-6 mb-4">
+<h1 class="text-display-lg font-display-lg text-primary">Khata Pro ERP</h1>
+<p class="text-label-devanagari font-label-devanagari text-on-surface-variant">PAN: 601234567</p>
+</div>
+<button class="mx-4 mb-6 bg-primary text-on-primary py-3 px-4 rounded-xl flex items-center justify-center gap-2 hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined">add_circle</span>
+<span class="font-bold">New Entry</span>
+</button>
+<nav class="flex-1 space-y-1 px-2">
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-variant rounded-xl transition-all" href="#">
+<span class="material-symbols-outlined">account_balance_wallet</span>
+<span class="font-label-devanagari">Accounting</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-variant rounded-xl transition-all" href="#">
+<span class="material-symbols-outlined">receipt_long</span>
+<span class="font-label-devanagari">Sales</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-variant rounded-xl transition-all" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="font-label-devanagari">Inventory</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-variant rounded-xl transition-all" href="#">
+<span class="material-symbols-outlined">gavel</span>
+<span class="font-label-devanagari">Tax</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-variant rounded-xl transition-all" href="#">
+<span class="material-symbols-outlined">groups</span>
+<span class="font-label-devanagari">Cooperative</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-variant rounded-xl transition-all" href="#">
+<span class="material-symbols-outlined">payments</span>
+<span class="font-label-devanagari">Payroll</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 bg-secondary-container text-on-secondary-container font-bold rounded-xl translate-x-1 shadow-sm" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-label-devanagari">Reports</span>
+</a>
+</nav>
+<div class="mt-auto border-t border-outline-variant pt-4 pb-4 px-2 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-variant rounded-xl transition-all" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-devanagari">Settings</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-variant rounded-xl transition-all" href="#">
+<span class="material-symbols-outlined">contact_support</span>
+<span class="font-label-devanagari">Support</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="main-content ml-64 min-h-screen">
+<!-- TopAppBar -->
+<header class="top-0 sticky z-50 bg-surface border-b border-outline-variant shadow-sm px-margin-desktop py-unit flex justify-between items-center w-full max-w-container-max mx-auto">
+<div class="flex items-center gap-4">
+<span class="text-display-md font-display-md font-bold text-primary">Khata Pro</span>
+<div class="h-6 w-px bg-outline-variant"></div>
+<div class="flex items-center gap-2">
+<span class="text-primary font-bold border-b-2 border-primary pb-1 font-label-devanagari">English/नेपाली</span>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="relative group">
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer p-2 hover:bg-surface-container-high rounded-full transition-all">calendar_today</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer p-2 hover:bg-surface-container-high rounded-full transition-all">notifications</span>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer p-2 hover:bg-surface-container-high rounded-full transition-all">account_balance</span>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer p-2 hover:bg-surface-container-high rounded-full transition-all">business_center</span>
+<div class="w-10 h-10 rounded-full overflow-hidden border border-outline-variant">
+<img alt="User profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCQCEOQGPSpmcMHlmazwow9lNWF-maG7VzzxxZ4kzDDR8wjq4PpFlFr0YHCKq4jHPk8zpJkVa1EI_GdiSaQvuzJQ8YtyqbRuRGWb9EsW5J3Cyq-MWM125GLFDYiru24s05IHvN3sy7Xhm0sW_aOfy1TzzZkqfNQZWraHnkPOOwwI4jx8Rqy4MnCJv6kZHQlKY9S1grn5QAMpSTsle8zep0RaChZJIuHbJVtoHdt4JXgmY-Bs6zGcGRij5-BkdruQwzifC06ELGo9JA"/>
+</div>
+</div>
+</header>
+<!-- Report Canvas -->
+<div class="p-8 max-w-[1200px] mx-auto space-y-8">
+<!-- Header Section -->
+<div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 border-b border-outline-variant pb-8">
+<div>
+<h2 class="text-display-md font-display-md text-primary uppercase tracking-wide">Statement of Financial Position</h2>
+<h3 class="text-display-md font-label-devanagari text-on-surface-variant mt-1">वित्तीय अवस्थाको विवरण</h3>
+<div class="mt-4 space-y-1">
+<p class="text-body-lg font-body-lg text-on-surface font-semibold">Nepal Trading Private Limited</p>
+<p class="text-body-md font-body-md text-on-surface-variant">As at 31 Ashad 2080 (15 July 2023)</p>
+<div class="flex items-center gap-2 mt-2">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-secondary-container text-on-secondary-container">NFRS Compliant</span>
+<span class="text-body-sm italic text-on-surface-variant">Figures in Nepalese Rupees (NPR)</span>
+</div>
+</div>
+</div>
+<div class="no-print flex gap-3">
+<button class="flex items-center gap-2 bg-surface border border-outline px-4 py-2 rounded-lg hover:bg-surface-container-high transition-all text-on-surface shadow-sm">
+<span class="material-symbols-outlined text-[20px]">file_download</span>
+<span class="text-body-md font-semibold">Export PDF</span>
+</button>
+<button class="flex items-center gap-2 bg-surface border border-outline px-4 py-2 rounded-lg hover:bg-surface-container-high transition-all text-on-surface shadow-sm">
+<span class="material-symbols-outlined text-[20px]">table_view</span>
+<span class="text-body-md font-semibold">Excel</span>
+</button>
+<button class="flex items-center gap-2 bg-primary text-on-primary px-4 py-2 rounded-lg hover:opacity-90 transition-all shadow-sm" onclick="window.print()">
+<span class="material-symbols-outlined text-[20px]">print</span>
+<span class="text-body-md font-semibold">Print</span>
+</button>
+</div>
+</div>
+<!-- Report Body -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm border border-outline-variant overflow-hidden">
+<table class="w-full financial-table border-collapse">
+<thead>
+<tr class="bg-surface-container-low border-b border-outline">
+<th class="text-left px-6 py-4 font-bold text-primary w-1/2 uppercase tracking-tighter">PARTICULARS / विवरण</th>
+<th class="text-center px-4 py-4 font-bold text-primary w-12">Note</th>
+<th class="text-right px-6 py-4 font-bold text-primary">Current Year (CY)</th>
+<th class="text-right px-6 py-4 font-bold text-primary">Previous Year (PY)</th>
+</tr>
+</thead>
+<tbody class="text-on-surface divide-y divide-outline-variant">
+<!-- ASSETS -->
+<tr class="bg-surface-container-high">
+<td class="px-6 py-3 font-extrabold text-primary uppercase" colspan="4">ASSETS / सम्पत्ति</td>
+</tr>
+<!-- Non-Current Assets -->
+<tr>
+<td class="px-6 py-2 font-bold text-on-surface-variant italic pl-8" colspan="4">Non-Current Assets</td>
+</tr>
+<tr>
+<td class="px-6 py-2 pl-12">Property, Plant and Equipment (PPE)</td>
+<td class="text-center px-4 py-2"><a class="text-secondary hover:underline font-bold" href="#">4.1</a></td>
+<td class="text-right px-6 py-2 font-data-number">45,670,000.00</td>
+<td class="text-right px-6 py-2 font-data-number">42,100,000.00</td>
+</tr>
+<tr>
+<td class="px-6 py-2 pl-12">Intangible Assets</td>
+<td class="text-center px-4 py-2"><a class="text-secondary hover:underline font-bold" href="#">4.2</a></td>
+<td class="text-right px-6 py-2 font-data-number">2,450,000.00</td>
+<td class="text-right px-6 py-2 font-data-number">1,200,000.00</td>
+</tr>
+<tr class="bg-surface-container-low">
+<td class="px-6 py-2 pl-8 font-semibold">Total Non-Current Assets</td>
+<td></td>
+<td class="text-right px-6 py-2 font-data-number font-bold border-t border-outline">48,120,000.00</td>
+<td class="text-right px-6 py-2 font-data-number font-bold border-t border-outline">43,300,000.00</td>
+</tr>
+<!-- Current Assets -->
+<tr>
+<td class="px-6 py-2 font-bold text-on-surface-variant italic pl-8" colspan="4">Current Assets</td>
+</tr>
+<tr>
+<td class="px-6 py-2 pl-12">Inventories</td>
+<td class="text-center px-4 py-2"><a class="text-secondary hover:underline font-bold" href="#">4.3</a></td>
+<td class="text-right px-6 py-2 font-data-number">12,450,000.00</td>
+<td class="text-right px-6 py-2 font-data-number">10,500,000.00</td>
+</tr>
+<tr>
+<td class="px-6 py-2 pl-12">Trade and Other Receivables</td>
+<td class="text-center px-4 py-2"><a class="text-secondary hover:underline font-bold" href="#">4.4</a></td>
+<td class="text-right px-6 py-2 font-data-number">8,920,500.00</td>
+<td class="text-right px-6 py-2 font-data-number">7,600,000.00</td>
+</tr>
+<tr>
+<td class="px-6 py-2 pl-12">Cash and Cash Equivalents</td>
+<td class="text-center px-4 py-2"><a class="text-secondary hover:underline font-bold" href="#">4.5</a></td>
+<td class="text-right px-6 py-2 font-data-number">4,200,300.00</td>
+<td class="text-right px-6 py-2 font-data-number">5,400,000.00</td>
+</tr>
+<tr class="bg-surface-container-low">
+<td class="px-6 py-2 pl-8 font-semibold">Total Current Assets</td>
+<td></td>
+<td class="text-right px-6 py-2 font-data-number font-bold border-t border-outline">25,570,800.00</td>
+<td class="text-right px-6 py-2 font-data-number font-bold border-t border-outline">23,500,000.00</td>
+</tr>
+<!-- Total Assets -->
+<tr class="bg-primary-container text-on-primary-container">
+<td class="px-6 py-4 font-bold uppercase">TOTAL ASSETS / कुल सम्पत्ति</td>
+<td></td>
+<td class="text-right px-6 py-4 font-data-number font-bold nfrs-border-double text-lg">73,690,800.00</td>
+<td class="text-right px-6 py-4 font-data-number font-bold nfrs-border-double text-lg">66,800,000.00</td>
+</tr>
+<!-- EQUITY AND LIABILITIES -->
+<tr class="bg-surface-container-high">
+<td class="px-6 py-3 font-extrabold text-primary uppercase" colspan="4">EQUITY AND LIABILITIES / पुँजी तथा दायित्व</td>
+</tr>
+<!-- Equity -->
+<tr>
+<td class="px-6 py-2 font-bold text-on-surface-variant italic pl-8" colspan="4">Equity</td>
+</tr>
+<tr>
+<td class="px-6 py-2 pl-12">Share Capital</td>
+<td class="text-center px-4 py-2"><a class="text-secondary hover:underline font-bold" href="#">5.1</a></td>
+<td class="text-right px-6 py-2 font-data-number">50,000,000.00</td>
+<td class="text-right px-6 py-2 font-data-number">50,000,000.00</td>
+</tr>
+<tr>
+<td class="px-6 py-2 pl-12">Retained Earnings</td>
+<td class="text-center px-4 py-2"><a class="text-secondary hover:underline font-bold" href="#">5.2</a></td>
+<td class="text-right px-6 py-2 font-data-number">12,340,800.00</td>
+<td class="text-right px-6 py-2 font-data-number">8,900,000.00</td>
+</tr>
+<tr class="bg-surface-container-low">
+<td class="px-6 py-2 pl-8 font-semibold">Total Equity</td>
+<td></td>
+<td class="text-right px-6 py-2 font-data-number font-bold border-t border-outline">62,340,800.00</td>
+<td class="text-right px-6 py-2 font-data-number font-bold border-t border-outline">58,900,000.00</td>
+</tr>
+<!-- Liabilities -->
+<tr>
+<td class="px-6 py-2 font-bold text-on-surface-variant italic pl-8" colspan="4">Non-Current Liabilities</td>
+</tr>
+<tr>
+<td class="px-6 py-2 pl-12">Long-term Borrowings</td>
+<td class="text-center px-4 py-2"><a class="text-secondary hover:underline font-bold" href="#">5.3</a></td>
+<td class="text-right px-6 py-2 font-data-number">5,000,000.00</td>
+<td class="text-right px-6 py-2 font-data-number">4,000,000.00</td>
+</tr>
+<tr>
+<td class="px-6 py-2 font-bold text-on-surface-variant italic pl-8" colspan="4">Current Liabilities</td>
+</tr>
+<tr>
+<td class="px-6 py-2 pl-12">Trade and Other Payables</td>
+<td class="text-center px-4 py-2"><a class="text-secondary hover:underline font-bold" href="#">5.4</a></td>
+<td class="text-right px-6 py-2 font-data-number">5,200,000.00</td>
+<td class="text-right px-6 py-2 font-data-number">3,200,000.00</td>
+</tr>
+<tr>
+<td class="px-6 py-2 pl-12">Current Tax Liabilities</td>
+<td class="text-center px-4 py-2"><a class="text-secondary hover:underline font-bold" href="#">5.5</a></td>
+<td class="text-right px-6 py-2 font-data-number">1,150,000.00</td>
+<td class="text-right px-6 py-2 font-data-number">700,000.00</td>
+</tr>
+<tr class="bg-surface-container-low">
+<td class="px-6 py-2 pl-8 font-semibold">Total Liabilities</td>
+<td></td>
+<td class="text-right px-6 py-2 font-data-number font-bold border-t border-outline">11,350,000.00</td>
+<td class="text-right px-6 py-2 font-data-number font-bold border-t border-outline">7,900,000.00</td>
+</tr>
+<!-- Total Equity & Liabilities -->
+<tr class="bg-primary text-on-primary">
+<td class="px-6 py-4 font-bold uppercase">TOTAL EQUITY AND LIABILITIES / कुल पुँजी तथा दायित्व</td>
+<td></td>
+<td class="text-right px-6 py-4 font-data-number font-bold nfrs-border-double text-lg">73,690,800.00</td>
+<td class="text-right px-6 py-4 font-data-number font-bold nfrs-border-double text-lg">66,800,000.00</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Summary KPIs Bento Grid -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter no-print">
+<div class="bg-white p-6 rounded-xl border border-outline-variant shadow-sm">
+<p class="text-body-sm text-on-surface-variant uppercase tracking-wider mb-2">Liquidity Ratio</p>
+<div class="flex items-end justify-between">
+<span class="text-display-md text-primary font-bold">2.25</span>
+<span class="text-emerald-600 text-sm font-bold flex items-center">
+<span class="material-symbols-outlined text-[16px]">trending_up</span> 12%
+                        </span>
+</div>
+</div>
+<div class="bg-white p-6 rounded-xl border border-outline-variant shadow-sm">
+<p class="text-body-sm text-on-surface-variant uppercase tracking-wider mb-2">Debt to Equity</p>
+<div class="flex items-end justify-between">
+<span class="text-display-md text-primary font-bold">0.18</span>
+<span class="text-emerald-600 text-sm font-bold flex items-center">
+<span class="material-symbols-outlined text-[16px]">check_circle</span> Stable
+                        </span>
+</div>
+</div>
+<div class="bg-white p-6 rounded-xl border border-outline-variant shadow-sm">
+<p class="text-body-sm text-on-surface-variant uppercase tracking-wider mb-2">Inventory Turnover</p>
+<div class="flex items-end justify-between">
+<span class="text-display-md text-primary font-bold">5.8x</span>
+<span class="text-on-tertiary-container text-sm font-bold flex items-center">
+<span class="material-symbols-outlined text-[16px]">swap_horiz</span> Avg
+                        </span>
+</div>
+</div>
+<div class="bg-white p-6 rounded-xl border border-outline-variant shadow-sm">
+<p class="text-body-sm text-on-surface-variant uppercase tracking-wider mb-2">Working Capital</p>
+<div class="flex items-end justify-between">
+<span class="text-display-md text-primary font-bold">14.2M</span>
+<span class="text-emerald-600 text-sm font-bold flex items-center">
+<span class="material-symbols-outlined text-[16px]">trending_up</span> 15%
+                        </span>
+</div>
+</div>
+</div>
+<!-- Auditor Notes / Footer -->
+<div class="bg-surface-container rounded-xl p-8 border border-outline-variant">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+<div>
+<h4 class="font-bold text-primary mb-4 uppercase border-b border-outline pb-2">Significant Accounting Policies</h4>
+<p class="text-body-md text-on-surface-variant leading-relaxed">
+                            The financial statements have been prepared in accordance with Nepal Financial Reporting Standards (NFRS) for Small and Medium-sized Entities. 
+                            Assets and liabilities are recognized when it is probable that future economic benefits will flow to the entity and the cost can be measured reliably.
+                        </p>
+</div>
+<div class="flex flex-col justify-end items-end gap-12">
+<div class="flex gap-24 text-center">
+<div class="border-t border-on-surface-variant w-48 pt-2">
+<p class="font-bold">Chairman</p>
+<p class="text-sm text-on-surface-variant">Nepal Trading Pvt Ltd</p>
+</div>
+<div class="border-t border-on-surface-variant w-48 pt-2">
+<p class="font-bold">Auditor</p>
+<p class="text-sm text-on-surface-variant">Chartered Accountants</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Aesthetic Background Decoration (Subtle) -->
+<div class="fixed top-0 right-0 -z-10 opacity-5 pointer-events-none">
+<img alt="Financial texture background" class="w-[800px]" data-alt="A sophisticated, high-resolution background featuring abstract financial charts, subtle grid lines, and technical patterns. The aesthetic is clean and corporate, using a light-mode color palette of off-whites and soft blues. The image conveys themes of precision, financial integrity, and modern business administration." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD84MwMrpMAmF2Chu819qCimXGx-LceyHtsCmdRP4GIeMAkw5nCh1SRHgw05ugqnLeDuAovpKA8YCC7lzalPlZGaSg9_fOZAgy6AgvBjmKckzkr60cnUzS3K3fKA2cYAapLBpVao8LFP1OhncDpZLUMZ4fIYG3eNkC0Cc3gpkeiH7G2x5lET2IQSrekl7V4b1siGxoLER-WkDLryVssYlYHwTCe9q8r_xLPaWWQM6z0jSyCEMq1W8Aa20EvAkW2NlKY65YI3oJWHg0"/>
+</div>
+</div>
+</main>
+<!-- Contextual FAB (Only on Home/Dashboard, but shown here for demonstration as requested in the task rules context) -->
+<!-- Note: Per instructions FAB is suppressed on report/details pages, keeping the UI focused -->
+<script>
+        // Micro-interactions
+        document.querySelectorAll('.financial-table tr').forEach(row => {
+            row.addEventListener('mouseenter', () => {
+                row.style.transform = 'translateX(4px)';
+                row.style.transition = 'transform 0.2s ease-in-out';
+            });
+            row.addEventListener('mouseleave', () => {
+                row.style.transform = 'translateX(0)';
+            });
+        });
+
+        // Simple active tab logic for visual consistency
+        console.log("Financial Statement Loaded: NFRS Compliant View Active");
+    </script>
+</body></html>

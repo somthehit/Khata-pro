@@ -1,0 +1,459 @@
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#1A3C5E", // Deep Navy
+            "secondary": "#2E86C1", // Sky Blue
+            "surface": "#f8f9ff",
+            "surface-container": "#e5eeff",
+            "on-surface": "#0b1c30",
+            "outline": "#73777f",
+            "error": "#ba1a1a",
+            "success": "#2e7d32",
+            "warning": "#ed6c02"
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 4px;
+      height: 4px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-sans antialiased">
+<div class="flex h-screen overflow-hidden">
+<!-- Sidebar -->
+<aside class="w-64 bg-primary text-white flex flex-col flex-shrink-0">
+<div class="p-6 flex items-center gap-3">
+<img alt="Khata Pro Logo" class="h-10 w-10 rounded-lg" src="https://www.gstatic.com/labs-code/stitch/stitch-placeholder-300x300.svg"/>
+<div>
+<h1 class="text-lg font-bold leading-tight">Khata Pro</h1>
+<p class="text-xs text-blue-200">ERP Solutions</p>
+</div>
+</div>
+<nav class="flex-1 px-4 py-4 space-y-1 overflow-y-auto custom-scrollbar">
+<a class="flex items-center gap-3 px-3 py-2 text-sm font-medium rounded-md hover:bg-white/10" href="#">
+<span class="material-symbols-outlined text-xl">dashboard</span>
+          Dashboard
+        </a>
+<div class="pt-4 pb-2 px-3 text-xs font-semibold text-blue-300 uppercase tracking-wider">Inventory / मौज्दात</div>
+<a class="flex items-center gap-3 px-3 py-2 text-sm font-medium rounded-md bg-secondary text-white" href="#">
+<span class="material-symbols-outlined text-xl">inventory_2</span>
+          Advanced Inventory
+        </a>
+<a class="flex items-center gap-3 px-3 py-2 text-sm font-medium rounded-md hover:bg-white/10" href="#">
+<span class="material-symbols-outlined text-xl">swap_horiz</span>
+          Stock Transfers
+        </a>
+<a class="flex items-center gap-3 px-3 py-2 text-sm font-medium rounded-md hover:bg-white/10" href="#">
+<span class="material-symbols-outlined text-xl">precision_manufacturing</span>
+          Adjustments
+        </a>
+<a class="flex items-center gap-3 px-3 py-2 text-sm font-medium rounded-md hover:bg-white/10" href="#">
+<span class="material-symbols-outlined text-xl">warehouse</span>
+          Warehouses
+        </a>
+<div class="pt-4 pb-2 px-3 text-xs font-semibold text-blue-300 uppercase tracking-wider">Procurement</div>
+<a class="flex items-center gap-3 px-3 py-2 text-sm font-medium rounded-md hover:bg-white/10" href="#">
+<span class="material-symbols-outlined text-xl">shopping_cart</span>
+          Purchase Orders
+        </a>
+<a class="flex items-center gap-3 px-3 py-2 text-sm font-medium rounded-md hover:bg-white/10" href="#">
+<span class="material-symbols-outlined text-xl">local_shipping</span>
+          Suppliers
+        </a>
+</nav>
+<div class="p-4 border-t border-white/10">
+<div class="flex items-center gap-3 px-3 py-2">
+<div class="w-8 h-8 rounded-full bg-blue-400 flex items-center justify-center text-xs font-bold">AS</div>
+<div class="flex-1 min-w-0">
+<p class="text-sm font-medium truncate">Admin Staff</p>
+<p class="text-xs text-blue-300 truncate">Main Branch</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 flex flex-col min-w-0 overflow-hidden">
+<!-- Header -->
+<header class="h-16 bg-white border-b border-gray-200 flex items-center justify-between px-8 flex-shrink-0">
+<div class="flex items-center gap-4">
+<h2 class="text-xl font-semibold text-primary">Inventory Dashboard / मौज्दात ड्यासबोर्ड</h2>
+<div class="h-6 w-px bg-gray-300"></div>
+<div class="relative">
+<select class="appearance-none bg-gray-50 border border-gray-300 text-sm rounded-lg focus:ring-secondary focus:border-secondary block w-full pl-3 pr-10 py-1.5 cursor-pointer">
+<option>All Warehouses</option>
+<option>Main Branch - Kathmandu</option>
+<option>Pokhara Hub</option>
+<option>Biratnagar Storage</option>
+</select>
+<span class="material-symbols-outlined absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none text-gray-500 text-lg">expand_more</span>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative">
+<input class="w-64 pl-10 pr-4 py-1.5 bg-gray-50 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-1 focus:ring-secondary" placeholder="Search SKU, Batch, Item..." type="text"/>
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-xl">search</span>
+</div>
+<button class="p-2 text-gray-500 hover:bg-gray-100 rounded-full relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 bg-error rounded-full border border-white"></span>
+</button>
+<div class="flex items-center gap-2 border-l pl-4">
+<span class="text-xs font-medium text-gray-500">2080-12-15 BS</span>
+<span class="text-xs text-gray-400">2024-03-28 AD</span>
+</div>
+</div>
+</header>
+<!-- Dashboard Content -->
+<div class="flex-1 overflow-y-auto p-8 custom-scrollbar space-y-6">
+<!-- Smart Actions Bar -->
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<button class="bg-secondary text-white px-4 py-2 rounded-lg text-sm font-medium flex items-center gap-2 shadow-sm hover:bg-secondary/90 transition-colors">
+<span class="material-symbols-outlined text-lg">add_circle</span>
+               New Stock Adjustment
+             </button>
+<button class="bg-white text-primary border border-primary/20 px-4 py-2 rounded-lg text-sm font-medium flex items-center gap-2 shadow-sm hover:bg-gray-50 transition-colors">
+<span class="material-symbols-outlined text-lg">local_shipping</span>
+               Transfer Goods
+             </button>
+<button class="bg-white text-primary border border-primary/20 px-4 py-2 rounded-lg text-sm font-medium flex items-center gap-2 shadow-sm hover:bg-gray-50 transition-colors">
+<span class="material-symbols-outlined text-lg">analytics</span>
+               Reorder Suggestion
+             </button>
+</div>
+<button class="flex items-center gap-2 text-sm text-secondary font-medium hover:underline">
+<span class="material-symbols-outlined text-lg">download</span>
+            Export Report
+          </button>
+</div>
+<!-- KPI Cards -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+<div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm">
+<div class="flex justify-between items-start mb-3">
+<span class="text-xs font-semibold text-gray-500 uppercase tracking-wider">Total Stock Value</span>
+<span class="material-symbols-outlined text-secondary">payments</span>
+</div>
+<div class="text-2xl font-bold text-primary">NPR 12,45,800</div>
+<div class="mt-2 flex items-center text-xs font-medium text-success">
+<span class="material-symbols-outlined text-sm mr-1">arrow_upward</span>
+              4.2% <span class="text-gray-400 ml-1">vs last month</span>
+</div>
+</div>
+<div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm">
+<div class="flex justify-between items-start mb-3">
+<span class="text-xs font-semibold text-gray-500 uppercase tracking-wider">Low Stock Alerts</span>
+<span class="material-symbols-outlined text-warning">warning</span>
+</div>
+<div class="text-2xl font-bold text-primary">18 Items</div>
+<div class="mt-2 flex items-center text-xs font-medium text-error">
+<span class="material-symbols-outlined text-sm mr-1">arrow_upward</span>
+              3 new <span class="text-gray-400 ml-1">since yesterday</span>
+</div>
+</div>
+<div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm">
+<div class="flex justify-between items-start mb-3">
+<span class="text-xs font-semibold text-gray-500 uppercase tracking-wider">Items Expiring Soon</span>
+<span class="material-symbols-outlined text-error">event_busy</span>
+</div>
+<div class="text-2xl font-bold text-primary">24 SKUs</div>
+<div class="mt-2 flex items-center text-xs font-medium text-gray-500">
+<span class="material-symbols-outlined text-sm mr-1">schedule</span>
+              Within 30 days
+            </div>
+</div>
+<div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm">
+<div class="flex justify-between items-start mb-3">
+<span class="text-xs font-semibold text-gray-500 uppercase tracking-wider">Inv. Turnover Ratio</span>
+<span class="material-symbols-outlined text-secondary">published_with_changes</span>
+</div>
+<div class="text-2xl font-bold text-primary">6.4x</div>
+<div class="mt-2 flex items-center text-xs font-medium text-success">
+<span class="material-symbols-outlined text-sm mr-1">arrow_upward</span>
+              0.5 <span class="text-gray-400 ml-1">improvement</span>
+</div>
+</div>
+</div>
+<!-- Charts & Breakdown Section -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+<div class="lg:col-span-2 bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
+<div class="flex items-center justify-between mb-6">
+<h3 class="font-bold text-primary flex items-center gap-2">
+                Stock Level by Category
+                <span class="text-xs font-normal text-gray-500">(NPR Value)</span>
+</h3>
+<button class="text-gray-400 hover:text-gray-600"><span class="material-symbols-outlined">more_horiz</span></button>
+</div>
+<div class="space-y-5">
+<div>
+<div class="flex justify-between text-sm mb-1.5">
+<span class="font-medium">Electronics &amp; Appliances</span>
+<span class="text-gray-600">NPR 5.2L (42%)</span>
+</div>
+<div class="w-full bg-gray-100 rounded-full h-2">
+<div class="bg-primary h-2 rounded-full" style="width: 42%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-sm mb-1.5">
+<span class="font-medium">FMCG / Consumables</span>
+<span class="text-gray-600">NPR 3.8L (30%)</span>
+</div>
+<div class="w-full bg-gray-100 rounded-full h-2">
+<div class="bg-secondary h-2 rounded-full" style="width: 30%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-sm mb-1.5">
+<span class="font-medium">Industrial Spares</span>
+<span class="text-gray-600">NPR 2.1L (17%)</span>
+</div>
+<div class="w-full bg-gray-100 rounded-full h-2">
+<div class="bg-blue-300 h-2 rounded-full" style="width: 17%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-sm mb-1.5">
+<span class="font-medium">Others</span>
+<span class="text-gray-600">NPR 1.35L (11%)</span>
+</div>
+<div class="w-full bg-gray-100 rounded-full h-2">
+<div class="bg-gray-300 h-2 rounded-full" style="width: 11%"></div>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm flex flex-col">
+<h3 class="font-bold text-primary mb-4">Warehouse Capacity</h3>
+<div class="flex-1 flex flex-col justify-center items-center py-4">
+<div class="relative w-32 h-32 flex items-center justify-center">
+<!-- Simulated Circular Progress -->
+<svg class="w-full h-full -rotate-90">
+<circle class="text-gray-100" cx="64" cy="64" fill="transparent" r="58" stroke="currentColor" stroke-width="12"></circle>
+<circle class="text-secondary" cx="64" cy="64" fill="transparent" r="58" stroke="currentColor" stroke-dasharray="364.4" stroke-dashoffset="80" stroke-width="12"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+<span class="text-2xl font-bold">78%</span>
+<span class="text-[10px] text-gray-500 uppercase">Utilized</span>
+</div>
+</div>
+<div class="mt-6 w-full space-y-2">
+<div class="flex items-center gap-2 text-xs">
+<span class="w-2.5 h-2.5 bg-secondary rounded-sm"></span>
+<span class="flex-1">Main Branch</span>
+<span class="font-bold">92%</span>
+</div>
+<div class="flex items-center gap-2 text-xs">
+<span class="w-2.5 h-2.5 bg-blue-300 rounded-sm"></span>
+<span class="flex-1">Pokhara Hub</span>
+<span class="font-bold">45%</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Data-Dense Product Table -->
+<div class="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden">
+<div class="p-6 border-b border-gray-200 flex items-center justify-between">
+<div>
+<h3 class="font-bold text-primary">Live Inventory Status / प्रत्यक्ष स्टक विवरण</h3>
+<p class="text-xs text-gray-500 mt-1">Showing 154 active inventory items across all locations.</p>
+</div>
+<div class="flex gap-2">
+<button class="p-2 border rounded-lg text-gray-600 hover:bg-gray-50"><span class="material-symbols-outlined text-lg">filter_alt</span></button>
+<button class="p-2 border rounded-lg text-gray-600 hover:bg-gray-50"><span class="material-symbols-outlined text-lg">sort</span></button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left text-sm border-collapse">
+<thead>
+<tr class="bg-gray-50 text-gray-600 font-medium border-b border-gray-200">
+<th class="px-6 py-4">Item &amp; SKU / विवरण</th>
+<th class="px-6 py-4">Location / गोदाम</th>
+<th class="px-6 py-4">Valuation</th>
+<th class="px-6 py-4">Stock Status</th>
+<th class="px-6 py-4">Last Movement</th>
+<th class="px-6 py-4 text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-gray-100">
+<tr class="hover:bg-gray-50 transition-colors">
+<td class="px-6 py-4">
+<div class="font-semibold text-primary">Samsung Galaxy S23 Ultra</div>
+<div class="flex items-center gap-2 mt-0.5">
+<span class="text-[10px] bg-gray-100 px-1.5 py-0.5 rounded text-gray-500">SKU: SM-S918B</span>
+<span class="text-[10px] text-gray-400 font-mono">||| 880609477</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="text-xs font-medium">Main Branch</div>
+<div class="text-[11px] text-gray-400">Zone A, Bin 104</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold bg-blue-50 text-blue-700">FIFO</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="flex-1">
+<div class="text-xs font-bold text-primary">145 <span class="text-gray-400 font-normal">/ 200</span></div>
+<div class="w-20 bg-gray-100 h-1 rounded-full mt-1">
+<div class="bg-success h-1 rounded-full" style="width: 72.5%"></div>
+</div>
+</div>
+<span class="bg-green-50 text-success px-2 py-1 rounded-full text-[10px] font-bold">In Stock</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="text-xs font-medium">2080-12-10 <span class="text-gray-400">(BS)</span></div>
+<div class="text-[11px] text-gray-400">2024-03-23 AD</div>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-secondary hover:text-primary"><span class="material-symbols-outlined text-lg">edit</span></button>
+<button class="text-gray-400 hover:text-primary ml-2"><span class="material-symbols-outlined text-lg">history</span></button>
+</td>
+</tr>
+<tr class="hover:bg-gray-50 transition-colors bg-red-50/20">
+<td class="px-6 py-4">
+<div class="font-semibold text-primary">Philips LED Bulb 9W</div>
+<div class="flex items-center gap-2 mt-0.5">
+<span class="text-[10px] bg-gray-100 px-1.5 py-0.5 rounded text-gray-500">SKU: PH-LED-09</span>
+<span class="text-[10px] text-gray-400 font-mono">||| 694793820</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="text-xs font-medium">Pokhara Hub</div>
+<div class="text-[11px] text-gray-400">Aisle 4, Shelf 2</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold bg-blue-50 text-blue-700">WAC</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="flex-1">
+<div class="text-xs font-bold text-error">8 <span class="text-gray-400 font-normal">/ 50</span></div>
+<div class="w-20 bg-gray-100 h-1 rounded-full mt-1">
+<div class="bg-error h-1 rounded-full" style="width: 16%"></div>
+</div>
+</div>
+<span class="bg-red-50 text-error px-2 py-1 rounded-full text-[10px] font-bold whitespace-nowrap">Low Stock</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="text-xs font-medium">2080-12-05 <span class="text-gray-400">(BS)</span></div>
+<div class="text-[11px] text-gray-400">2024-03-18 AD</div>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-secondary hover:text-primary"><span class="material-symbols-outlined text-lg">edit</span></button>
+<button class="text-gray-400 hover:text-primary ml-2"><span class="material-symbols-outlined text-lg">history</span></button>
+</td>
+</tr>
+<tr class="hover:bg-gray-50 transition-colors">
+<td class="px-6 py-4">
+<div class="font-semibold text-primary">Parley-G Biscuits 100g</div>
+<div class="flex items-center gap-2 mt-0.5">
+<span class="text-[10px] bg-gray-100 px-1.5 py-0.5 rounded text-gray-500">SKU: PG-100G-01</span>
+<span class="text-[10px] text-gray-400 font-mono">||| 890172511</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="text-xs font-medium">Main Branch</div>
+<div class="text-[11px] text-gray-400">FMCG Section</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold bg-blue-50 text-blue-700">FIFO</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="flex-1">
+<div class="text-xs font-bold text-primary">1,240 <span class="text-gray-400 font-normal">/ 5000</span></div>
+<div class="w-20 bg-gray-100 h-1 rounded-full mt-1">
+<div class="bg-success h-1 rounded-full" style="width: 25%"></div>
+</div>
+</div>
+<span class="bg-green-50 text-success px-2 py-1 rounded-full text-[10px] font-bold">In Stock</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="text-xs font-medium text-error">2080-12-14 <span class="text-gray-400 font-normal">(Expiring)</span></div>
+<div class="text-[11px] text-gray-400">2024-03-27 AD</div>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-secondary hover:text-primary"><span class="material-symbols-outlined text-lg">edit</span></button>
+<button class="text-gray-400 hover:text-primary ml-2"><span class="material-symbols-outlined text-lg">history</span></button>
+</td>
+</tr>
+<tr class="hover:bg-gray-50 transition-colors bg-gray-50/40">
+<td class="px-6 py-4">
+<div class="font-semibold text-primary">Whirlpool AC 1.5 Ton</div>
+<div class="flex items-center gap-2 mt-0.5">
+<span class="text-[10px] bg-gray-100 px-1.5 py-0.5 rounded text-gray-500">SKU: WP-AC-15</span>
+<span class="text-[10px] text-gray-400 font-mono">||| 749204712</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="text-xs font-medium">Biratnagar Storage</div>
+<div class="text-[11px] text-gray-400">Heavy Goods Bay 2</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold bg-blue-50 text-blue-700">Specific</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="flex-1">
+<div class="text-xs font-bold text-gray-400">0 <span class="text-gray-400 font-normal">/ 10</span></div>
+<div class="w-20 bg-gray-100 h-1 rounded-full mt-1">
+<div class="bg-gray-300 h-1 rounded-full" style="width: 0%"></div>
+</div>
+</div>
+<span class="bg-gray-100 text-gray-500 px-2 py-1 rounded-full text-[10px] font-bold whitespace-nowrap">Out of Stock</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="text-xs font-medium">2080-11-20 <span class="text-gray-400">(BS)</span></div>
+<div class="text-[11px] text-gray-400">2024-03-03 AD</div>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-secondary hover:text-primary"><span class="material-symbols-outlined text-lg">edit</span></button>
+<button class="text-gray-400 hover:text-primary ml-2"><span class="material-symbols-outlined text-lg">history</span></button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="p-4 bg-gray-50 border-t border-gray-200 flex items-center justify-between">
+<span class="text-xs text-gray-500">Showing 1-10 of 154 items</span>
+<div class="flex gap-1">
+<button class="px-3 py-1 border rounded bg-white text-xs hover:bg-gray-50 disabled:opacity-50" disabled="">Previous</button>
+<button class="px-3 py-1 border rounded bg-secondary text-white text-xs">1</button>
+<button class="px-3 py-1 border rounded bg-white text-xs hover:bg-gray-50">2</button>
+<button class="px-3 py-1 border rounded bg-white text-xs hover:bg-gray-50">3</button>
+<button class="px-3 py-1 border rounded bg-white text-xs hover:bg-gray-50">Next</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

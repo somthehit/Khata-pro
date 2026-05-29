@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Khata Pro - Trial Balance</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&amp;family=Noto+Sans:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface": "#f8f9ff",
+                        "on-tertiary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "outline": "#73777f",
+                        "tertiary-fixed": "#ffddb0",
+                        "on-tertiary-fixed-variant": "#5f410b",
+                        "on-surface-variant": "#43474e",
+                        "tertiary-fixed-dim": "#ecbf7e",
+                        "surface-container-high": "#dce9ff",
+                        "surface-dim": "#cbdbf5",
+                        "on-tertiary-fixed": "#281800",
+                        "inverse-primary": "#a9c9f2",
+                        "primary": "#002645",
+                        "outline-variant": "#c3c6cf",
+                        "surface-bright": "#f8f9ff",
+                        "on-primary": "#ffffff",
+                        "on-surface": "#0b1c30",
+                        "secondary-fixed": "#cce5ff",
+                        "on-secondary-fixed": "#001d31",
+                        "on-primary-container": "#87a7ce",
+                        "inverse-surface": "#213145",
+                        "surface-container-low": "#eff4ff",
+                        "on-secondary": "#ffffff",
+                        "on-primary-fixed-variant": "#28496b",
+                        "surface-container": "#e5eeff",
+                        "on-background": "#0b1c30",
+                        "secondary-container": "#71c0fe",
+                        "inverse-on-surface": "#eaf1ff",
+                        "surface-container-highest": "#d3e4fe",
+                        "error-container": "#ffdad6",
+                        "tertiary": "#352100",
+                        "primary-fixed": "#d1e4ff",
+                        "secondary": "#006397",
+                        "primary-fixed-dim": "#a9c9f2",
+                        "tertiary-container": "#513500",
+                        "on-tertiary-container": "#c79e60",
+                        "on-secondary-fixed-variant": "#004b73",
+                        "on-primary-fixed": "#001d36",
+                        "on-error": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-container": "#1a3c5e",
+                        "on-secondary-container": "#004d77",
+                        "surface-tint": "#416084",
+                        "surface-variant": "#d3e4fe",
+                        "secondary-fixed-dim": "#92ccff",
+                        "background": "#f8f9ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "unit": "4px",
+                        "margin-mobile": "16px",
+                        "margin-desktop": "40px",
+                        "container-max": "1440px",
+                        "gutter": "24px"
+                    },
+                    "fontFamily": {
+                        "display-md": ["Inter"],
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-devanagari": ["Noto Sans"],
+                        "display-lg": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "data-number": ["Inter"]
+                    },
+                    "fontSize": {
+                        "display-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "label-devanagari": ["14px", {"lineHeight": "22px", "fontWeight": "400"}],
+                        "display-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-sm": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                        "data-number": ["14px", {"lineHeight": "20px", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .zebra-row:nth-child(even) {
+            background-color: #f1f5f9;
+        }
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+        .account-group-header {
+            background-color: #e5eeff;
+            border-left: 4px solid #002645;
+        }
+    </style>
+</head>
+<body class="bg-background font-body-md text-on-background scrollbar-hide">
+<!-- SideNavBar -->
+<aside class="h-screen w-64 fixed left-0 top-0 bg-primary dark:bg-primary-container shadow-md flex flex-col py-4 z-50">
+<div class="px-6 mb-8">
+<h1 class="font-display-md text-display-md font-bold text-on-primary dark:text-on-primary-container">Khata Pro</h1>
+<p class="text-xs text-on-primary/60">PAN: 606000000</p>
+</div>
+<nav class="flex-1 overflow-y-auto space-y-1">
+<a class="flex items-center px-4 py-2 text-on-primary/80 hover:text-on-primary hover:bg-primary-fixed-variant/20 rounded-lg mx-2 my-1 transition-colors" href="#">
+<span class="material-symbols-outlined mr-3">dashboard</span>
+                Dashboard
+            </a>
+<a class="flex items-center px-4 py-2 bg-secondary-container text-on-secondary-container font-bold rounded-lg mx-2 my-1 transition-colors" href="#">
+<span class="material-symbols-outlined mr-3">account_balance</span>
+                Accounting
+            </a>
+<a class="flex items-center px-4 py-2 text-on-primary/80 hover:text-on-primary hover:bg-primary-fixed-variant/20 rounded-lg mx-2 my-1 transition-colors" href="#">
+<span class="material-symbols-outlined mr-3">receipt_long</span>
+                Sales
+            </a>
+<a class="flex items-center px-4 py-2 text-on-primary/80 hover:text-on-primary hover:bg-primary-fixed-variant/20 rounded-lg mx-2 my-1 transition-colors" href="#">
+<span class="material-symbols-outlined mr-3">inventory_2</span>
+                Inventory
+            </a>
+<a class="flex items-center px-4 py-2 text-on-primary/80 hover:text-on-primary hover:bg-primary-fixed-variant/20 rounded-lg mx-2 my-1 transition-colors" href="#">
+<span class="material-symbols-outlined mr-3">account_balance_wallet</span>
+                Tax
+            </a>
+<a class="flex items-center px-4 py-2 text-on-primary/80 hover:text-on-primary hover:bg-primary-fixed-variant/20 rounded-lg mx-2 my-1 transition-colors" href="#">
+<span class="material-symbols-outlined mr-3">groups</span>
+                Cooperative
+            </a>
+<a class="flex items-center px-4 py-2 text-on-primary/80 hover:text-on-primary hover:bg-primary-fixed-variant/20 rounded-lg mx-2 my-1 transition-colors" href="#">
+<span class="material-symbols-outlined mr-3">payments</span>
+                Payroll
+            </a>
+<a class="flex items-center px-4 py-2 text-on-primary/80 hover:text-on-primary hover:bg-primary-fixed-variant/20 rounded-lg mx-2 my-1 transition-colors" href="#">
+<span class="material-symbols-outlined mr-3">analytics</span>
+                Reports
+            </a>
+</nav>
+<div class="mt-auto border-t border-on-primary/10 pt-4 space-y-1">
+<a class="flex items-center px-4 py-2 text-on-primary/80 hover:text-on-primary hover:bg-primary-fixed-variant/20 rounded-lg mx-2 my-1 transition-colors" href="#">
+<span class="material-symbols-outlined mr-3">settings</span>
+                Settings
+            </a>
+<a class="flex items-center px-4 py-2 text-on-primary/80 hover:text-on-primary hover:bg-primary-fixed-variant/20 rounded-lg mx-2 my-1 transition-colors" href="#">
+<span class="material-symbols-outlined mr-3">help</span>
+                Support
+            </a>
+</div>
+</aside>
+<!-- TopNavBar -->
+<header class="h-16 sticky top-0 z-40 bg-surface dark:bg-surface-dim border-b border-outline-variant dark:border-outline shadow-sm flex justify-between items-center w-full px-margin-desktop ml-64">
+<div class="flex items-center gap-4">
+<div class="relative">
+<span class="absolute inset-y-0 left-0 flex items-center pl-3 text-outline">
+<span class="material-symbols-outlined">search</span>
+</span>
+<input class="pl-10 pr-4 py-2 bg-surface-container-low rounded-lg border border-outline-variant focus:border-primary outline-none text-body-md w-64" placeholder="Search accounts, transactions..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-4 text-on-surface-variant">
+<button class="hover:bg-surface-container-low p-2 rounded-full transition-all" title="Calendar">
+<span class="material-symbols-outlined">calendar_today</span>
+</button>
+<button class="hover:bg-surface-container-low p-2 rounded-full transition-all" title="Language Switch">
+<span class="material-symbols-outlined">language</span>
+</button>
+<button class="relative hover:bg-surface-container-low p-2 rounded-full transition-all" title="Notifications">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-1 right-1 w-2 h-2 bg-error rounded-full"></span>
+</button>
+</div>
+<div class="h-8 w-px bg-outline-variant"></div>
+<div class="flex items-center gap-3">
+<button class="text-primary font-bold text-body-sm bg-primary-fixed px-3 py-1 rounded-full">BS</button>
+<img class="w-10 h-10 rounded-full border-2 border-primary-fixed object-cover" data-alt="A professional business professional user profile picture with a clean studio lighting setup. The person is wearing a sharp charcoal grey suit and a confident smile, set against a soft blurred office background with cool blue and white tones matching the financial SaaS corporate aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBj5Gb5BcvP2IHGrSL2TKGVeduAEgi4CE8DfSvLXoVtxYTl2SU27M9u9FZ714WdQQ0HZ1aIo0LYzbfkE-gCtnGBgRhXLJewnxhVAOJn0LCn7yvg56Yte08jGdRMyy0DYTY7CVuQ7Ixp2OeH68Jyt6kqAFVHwvZZ9FyA0F5ZW124hTJK8rBvGHzbo8td0-B4loEfVLL5QML9mciRfxJu8P8y0GENmJnMVzrHUAMmLODPoav9sAqLMY4EetczneMBcERTDdzwV8ovKVM"/>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-64 p-margin-desktop">
+<!-- Header Section -->
+<div class="mb-8 flex flex-col md:flex-row md:items-end justify-between gap-6">
+<div>
+<nav class="flex text-xs text-outline mb-2">
+<span>Reports</span>
+<span class="mx-2">/</span>
+<span class="text-primary font-bold">Trial Balance</span>
+</nav>
+<h2 class="font-display-lg text-display-lg text-primary flex items-baseline gap-3">
+                    Trial Balance <span class="font-label-devanagari text-label-devanagari opacity-70">/ सन्तुलन परीक्षण</span>
+</h2>
+<p class="text-on-surface-variant mt-1">Generated on 2080-11-24 (BS) | 2024-03-07 (AD)</p>
+</div>
+<!-- Filters Bar -->
+<div class="flex flex-wrap items-center gap-4 bg-surface-container-lowest p-4 rounded-xl shadow-sm border border-outline-variant">
+<div class="flex flex-col">
+<label class="text-[10px] font-bold text-outline uppercase tracking-wider mb-1">As of Date</label>
+<div class="flex items-center gap-2 bg-surface px-3 py-2 rounded border border-outline-variant cursor-pointer hover:border-primary transition-colors">
+<span class="material-symbols-outlined text-primary text-lg">calendar_month</span>
+<span class="text-body-md font-semibold">2080-11-24</span>
+<span class="material-symbols-outlined text-outline text-sm">expand_more</span>
+</div>
+</div>
+<div class="flex items-center gap-3 ml-4">
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox" value=""/>
+<div class="w-11 h-6 bg-outline-variant peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+<span class="ml-3 text-body-md font-medium">Hide Zero Balances</span>
+</label>
+</div>
+<div class="flex gap-2 ml-auto">
+<button class="flex items-center gap-2 bg-surface border border-outline-variant px-4 py-2 rounded-lg text-body-md font-semibold hover:bg-surface-container transition-all">
+<span class="material-symbols-outlined">download</span>
+                        Export
+                    </button>
+<button class="flex items-center gap-2 bg-primary text-on-primary px-4 py-2 rounded-lg text-body-md font-semibold shadow-md active:scale-95 transition-all">
+<span class="material-symbols-outlined">print</span>
+                        Print Report
+                    </button>
+</div>
+</div>
+</div>
+<!-- Trial Balance Table -->
+<div class="bg-surface-container-lowest rounded-xl shadow-lg border border-outline-variant overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-primary text-on-primary">
+<th class="px-6 py-4 text-sm font-bold border-r border-on-primary/20 min-w-[300px]" rowspan="2">Account Name / Head</th>
+<th class="px-4 py-2 text-center text-xs font-bold uppercase tracking-widest border-b border-on-primary/20" colspan="2">Opening Balance</th>
+<th class="px-4 py-2 text-center text-xs font-bold uppercase tracking-widest border-b border-on-primary/20 bg-primary-container" colspan="2">Period Transactions</th>
+<th class="px-4 py-2 text-center text-xs font-bold uppercase tracking-widest border-b border-on-primary/20" colspan="2">Closing Balance</th>
+</tr>
+<tr class="bg-primary-container text-on-primary-container">
+<th class="px-4 py-3 text-right text-xs font-bold border-r border-white/10">Dr (NPR)</th>
+<th class="px-4 py-3 text-right text-xs font-bold border-r border-white/20">Cr (NPR)</th>
+<th class="px-4 py-3 text-right text-xs font-bold border-r border-white/10 bg-primary/20">Dr (NPR)</th>
+<th class="px-4 py-3 text-right text-xs font-bold border-r border-white/20 bg-primary/20">Cr (NPR)</th>
+<th class="px-4 py-3 text-right text-xs font-bold border-r border-white/10">Dr (NPR)</th>
+<th class="px-4 py-3 text-right text-xs font-bold">Cr (NPR)</th>
+</tr>
+</thead>
+<tbody class="text-on-surface">
+<!-- Group: ASSETS -->
+<tr class="account-group-header">
+<td class="px-6 py-3 font-bold text-primary" colspan="7">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined">account_tree</span>
+                                    ASSETS <span class="text-xs font-normal ml-2 opacity-60">(सम्पत्ति)</span>
+</div>
+</td>
+</tr>
+<tr class="zebra-row hover:bg-surface-container transition-colors group">
+<td class="px-6 py-3 pl-12 flex items-center justify-between">
+<span class="font-medium">Cash and Bank Balance</span>
+<button class="opacity-0 group-hover:opacity-100 transition-opacity text-primary" title="Drill Down">
+<span class="material-symbols-outlined text-lg">info</span>
+</button>
+</td>
+<td class="px-4 py-3 text-right font-data-number">1,250,000.00</td>
+<td class="px-4 py-3 text-right font-data-number text-outline">-</td>
+<td class="px-4 py-3 text-right font-data-number text-secondary">450,000.00</td>
+<td class="px-4 py-3 text-right font-data-number text-error">210,000.00</td>
+<td class="px-4 py-3 text-right font-data-number font-bold">1,490,000.00</td>
+<td class="px-4 py-3 text-right font-data-number text-outline">-</td>
+</tr>
+<tr class="zebra-row hover:bg-surface-container transition-colors group">
+<td class="px-6 py-3 pl-12 flex items-center justify-between">
+<span class="font-medium">Accounts Receivable</span>
+<button class="opacity-0 group-hover:opacity-100 transition-opacity text-primary" title="Drill Down">
+<span class="material-symbols-outlined text-lg">info</span>
+</button>
+</td>
+<td class="px-4 py-3 text-right font-data-number">85,400.00</td>
+<td class="px-4 py-3 text-right font-data-number text-outline">-</td>
+<td class="px-4 py-3 text-right font-data-number text-secondary">30,000.00</td>
+<td class="px-4 py-3 text-right font-data-number text-error">15,000.00</td>
+<td class="px-4 py-3 text-right font-data-number font-bold">100,400.00</td>
+<td class="px-4 py-3 text-right font-data-number text-outline">-</td>
+</tr>
+<!-- Group: LIABILITIES -->
+<tr class="account-group-header">
+<td class="px-6 py-3 font-bold text-primary" colspan="7">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined">account_balance_wallet</span>
+                                    LIABILITIES <span class="text-xs font-normal ml-2 opacity-60">(दायित्व)</span>
+</div>
+</td>
+</tr>
+<tr class="zebra-row hover:bg-surface-container transition-colors group">
+<td class="px-6 py-3 pl-12 flex items-center justify-between">
+<span class="font-medium">Bank Loan (Siddhartha Bank)</span>
+<button class="opacity-0 group-hover:opacity-100 transition-opacity text-primary" title="Drill Down">
+<span class="material-symbols-outlined text-lg">info</span>
+</button>
+</td>
+<td class="px-4 py-3 text-right font-data-number text-outline">-</td>
+<td class="px-4 py-3 text-right font-data-number">500,000.00</td>
+<td class="px-4 py-3 text-right font-data-number text-secondary">50,000.00</td>
+<td class="px-4 py-3 text-right font-data-number text-error">-</td>
+<td class="px-4 py-3 text-right font-data-number text-outline">-</td>
+<td class="px-4 py-3 text-right font-data-number font-bold">450,000.00</td>
+</tr>
+<!-- Group: EQUITY -->
+<tr class="account-group-header">
+<td class="px-6 py-3 font-bold text-primary" colspan="7">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined">pie_chart</span>
+                                    EQUITY <span class="text-xs font-normal ml-2 opacity-60">(पूँजी)</span>
+</div>
+</td>
+</tr>
+<tr class="zebra-row hover:bg-surface-container transition-colors group">
+<td class="px-6 py-3 pl-12 flex items-center justify-between">
+<span class="font-medium">Share Capital</span>
+<button class="opacity-0 group-hover:opacity-100 transition-opacity text-primary" title="Drill Down">
+<span class="material-symbols-outlined text-lg">info</span>
+</button>
+</td>
+<td class="px-4 py-3 text-right font-data-number text-outline">-</td>
+<td class="px-4 py-3 text-right font-data-number">1,000,000.00</td>
+<td class="px-4 py-3 text-right font-data-number text-outline">-</td>
+<td class="px-4 py-3 text-right font-data-number text-outline">-</td>
+<td class="px-4 py-3 text-right font-data-number text-outline">-</td>
+<td class="px-4 py-3 text-right font-data-number font-bold">1,000,000.00</td>
+</tr>
+<!-- Group: INCOME -->
+<tr class="account-group-header">
+<td class="px-6 py-3 font-bold text-primary" colspan="7">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined">trending_up</span>
+                                    INCOME <span class="text-xs font-normal ml-2 opacity-60">(आय)</span>
+</div>
+</td>
+</tr>
+<tr class="zebra-row hover:bg-surface-container transition-colors group">
+<td class="px-6 py-3 pl-12 flex items-center justify-between">
+<span class="font-medium">Sales Revenue</span>
+<button class="opacity-0 group-hover:opacity-100 transition-opacity text-primary" title="Drill Down">
+<span class="material-symbols-outlined text-lg">info</span>
+</button>
+</td>
+<td class="px-4 py-3 text-right font-data-number text-outline">-</td>
+<td class="px-4 py-3 text-right font-data-number">-</td>
+<td class="px-4 py-3 text-right font-data-number text-secondary">-</td>
+<td class="px-4 py-3 text-right font-data-number text-error">350,000.00</td>
+<td class="px-4 py-3 text-right font-data-number text-outline">-</td>
+<td class="px-4 py-3 text-right font-data-number font-bold">350,000.00</td>
+</tr>
+<!-- Group: EXPENSES -->
+<tr class="account-group-header">
+<td class="px-6 py-3 font-bold text-primary" colspan="7">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined">trending_down</span>
+                                    EXPENSES <span class="text-xs font-normal ml-2 opacity-60">(व्यय)</span>
+</div>
+</td>
+</tr>
+<tr class="zebra-row hover:bg-surface-container transition-colors group">
+<td class="px-6 py-3 pl-12 flex items-center justify-between">
+<span class="font-medium">Rent Expenses</span>
+<button class="opacity-0 group-hover:opacity-100 transition-opacity text-primary" title="Drill Down">
+<span class="material-symbols-outlined text-lg">info</span>
+</button>
+</td>
+<td class="px-4 py-3 text-right font-data-number text-outline">-</td>
+<td class="px-4 py-3 text-right font-data-number text-outline">-</td>
+<td class="px-4 py-3 text-right font-data-number text-secondary">120,000.00</td>
+<td class="px-4 py-3 text-right font-data-number text-error">-</td>
+<td class="px-4 py-3 text-right font-data-number font-bold">120,000.00</td>
+<td class="px-4 py-3 text-right font-data-number text-outline">-</td>
+</tr>
+<tr class="zebra-row hover:bg-surface-container transition-colors group">
+<td class="px-6 py-3 pl-12 flex items-center justify-between">
+<span class="font-medium">Utility Bills</span>
+<button class="opacity-0 group-hover:opacity-100 transition-opacity text-primary" title="Drill Down">
+<span class="material-symbols-outlined text-lg">info</span>
+</button>
+</td>
+<td class="px-4 py-3 text-right font-data-number text-outline">-</td>
+<td class="px-4 py-3 text-right font-data-number text-outline">-</td>
+<td class="px-4 py-3 text-right font-data-number text-secondary">89,600.00</td>
+<td class="px-4 py-3 text-right font-data-number text-error">-</td>
+<td class="px-4 py-3 text-right font-data-number font-bold">89,600.00</td>
+<td class="px-4 py-3 text-right font-data-number text-outline">-</td>
+</tr>
+</tbody>
+<tfoot class="bg-surface-container-high border-t-2 border-primary">
+<tr>
+<td class="px-6 py-5 font-bold text-primary uppercase text-sm">TOTAL BALANCE (NPR)</td>
+<td class="px-4 py-5 text-right font-data-number font-extrabold text-primary border-r border-outline-variant">1,335,400.00</td>
+<td class="px-4 py-5 text-right font-data-number font-extrabold text-primary border-r border-outline-variant">1,500,000.00</td>
+<td class="px-4 py-5 text-right font-data-number font-extrabold text-secondary border-r border-outline-variant">739,600.00</td>
+<td class="px-4 py-5 text-right font-data-number font-extrabold text-error border-r border-outline-variant">575,000.00</td>
+<td class="px-4 py-5 text-right font-data-number font-extrabold text-primary border-r border-outline-variant">1,800,000.00</td>
+<td class="px-4 py-5 text-right font-data-number font-extrabold text-primary">1,800,000.00</td>
+</tr>
+</tfoot>
+</table>
+</div>
+</div>
+<!-- Discrepancy Alert (Invisible when balanced) -->
+<div class="mt-6 flex items-center justify-center gap-3 p-4 bg-secondary-fixed/30 rounded-xl border border-secondary-fixed text-on-secondary-fixed animate-pulse" id="balance-check">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-bold">Balances are consistent and in equilibrium.</span>
+</div>
+<!-- Data visualization widgets -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter mt-margin-desktop">
+<div class="bg-white p-6 rounded-xl shadow-sm border border-outline-variant flex flex-col items-center">
+<span class="text-xs font-bold text-outline uppercase tracking-widest mb-4">Liquidity Ratio</span>
+<div class="relative w-32 h-32">
+<svg class="w-full h-full" viewbox="0 0 36 36">
+<path d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="#e5eeff" stroke-width="3"></path>
+<path d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="#006397" stroke-dasharray="75, 100" stroke-width="3"></path>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="text-xl font-extrabold text-primary">1.45</span>
+<span class="text-[10px] text-outline">HEALTHY</span>
+</div>
+</div>
+<p class="text-body-sm text-center mt-4 text-on-surface-variant">Asset vs Liability coverage is optimal for current period.</p>
+</div>
+<div class="lg:col-span-2 bg-white p-6 rounded-xl shadow-sm border border-outline-variant">
+<div class="flex justify-between items-center mb-6">
+<h3 class="font-bold text-primary">Top Movements This Period</h3>
+<span class="text-xs bg-surface-container px-2 py-1 rounded">View History</span>
+</div>
+<div class="space-y-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-primary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-sm">payments</span>
+</div>
+<span class="font-medium">Cash Inflow</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="font-data-number text-secondary">+ NPR 450,000</span>
+<div class="w-24 h-2 bg-surface-container rounded-full overflow-hidden">
+<div class="bg-secondary h-full" style="width: 75%"></div>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-error-container flex items-center justify-center">
+<span class="material-symbols-outlined text-error text-sm">outbox</span>
+</div>
+<span class="font-medium">Operating Expenses</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="font-data-number text-error">- NPR 209,600</span>
+<div class="w-24 h-2 bg-surface-container rounded-full overflow-hidden">
+<div class="bg-error h-full" style="width: 35%"></div>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-secondary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-on-secondary-container text-sm">assured_workload</span>
+</div>
+<span class="font-medium">Debt Service</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="font-data-number text-primary">- NPR 50,000</span>
+<div class="w-24 h-2 bg-surface-container rounded-full overflow-hidden">
+<div class="bg-primary h-full" style="width: 15%"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<script>
+        // Micro-interactions for table rows
+        document.querySelectorAll('.zebra-row').forEach(row => {
+            row.addEventListener('click', () => {
+                row.classList.add('scale-[0.99]', 'duration-150');
+                setTimeout(() => row.classList.remove('scale-[0.99]'), 150);
+            });
+        });
+
+        // Simple Toggle for Zero Balances
+        const toggle = document.querySelector('input[type="checkbox"]');
+        toggle.addEventListener('change', (e) => {
+            // Simulated interaction
+            console.log("Filtering zero balances:", e.target.checked);
+        });
+    </script>
+</body></html>
