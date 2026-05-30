@@ -1,25 +1,30 @@
 "use client";
 
 import { useAuthStore } from "@/lib/stores";
-import { useEffect } from "react";
-import { useRouter } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
+import { useRouter, usePathname } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
-import { Sidebar } from "@/components/layout/sidebar";
-import { Header } from "@/components/layout/header";
+import { DashboardShell } from "@/components/layout/dashboard-shell";
+import { getOrgTypeRoutes } from "@/lib/constants/organization";
 
 export default function DashboardLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  const { isAuthenticated, isLoading, setUser, setLoading } =
-    useAuthStore();
+  const { isAuthenticated, isLoading, setUser, setLoading } = useAuthStore();
   const router = useRouter();
+  const pathname = usePathname();
+  const initialized = useRef(false);
+  const [orgChecked, setOrgChecked] = useState(false);
 
   useEffect(() => {
+    if (initialized.current) return;
+    initialized.current = true;
+
     const supabase = createClient();
 
-    supabase.auth.getUser().then(({ data: { user } }) => {
+    supabase.auth.getUser().then(async ({ data: { user } }) => {
       if (user) {
         setUser({
           id: user.id,
@@ -27,7 +32,26 @@ export default function DashboardLayout({
           name: user.user_metadata?.full_name ?? user.email ?? "",
           avatarUrl: user.user_metadata?.avatar_url,
         });
+
+        const { data: { session } } = await supabase.auth.getSession();
+        if (session?.access_token) {
+          try {
+            const res = await fetch("/api/auth/org-type", {
+              headers: { Authorization: `Bearer ${session.access_token}` },
+            });
+            const data = await res.json();
+            if (data.orgType) {
+              const routes = getOrgTypeRoutes(data.orgType);
+              if (pathname === "/") {
+                router.replace(routes.base);
+              }
+            }
+          } catch {
+            // ignore
+          }
+        }
       }
+      setOrgChecked(true);
       setLoading(false);
     });
 
@@ -43,14 +67,14 @@ export default function DashboardLayout({
         });
       } else {
         setUser(null);
-        router.push("/(auth)/login");
+        router.push("/login");
       }
     });
 
     return () => subscription.unsubscribe();
-  }, [router, setUser, setLoading]);
+  }, [router, setUser, setLoading, pathname]);
 
-  if (isLoading) {
+  if (isLoading && !orgChecked) {
     return (
       <div className="flex min-h-screen items-center justify-center">
         <div className="h-8 w-8 animate-spin rounded-full border-4 border-primary border-t-transparent" />
@@ -62,13 +86,5 @@ export default function DashboardLayout({
     return null;
   }
 
-  return (
-    <div className="flex min-h-screen">
-      <Sidebar />
-      <div className="flex flex-1 flex-col lg:pl-64">
-        <Header />
-        <main className="flex-1 p-4 md:p-6">{children}</main>
-      </div>
-    </div>
-  );
+  return <DashboardShell>{children}</DashboardShell>;
 }

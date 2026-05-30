@@ -1,12 +1,21 @@
 "use client";
 
-import { useState } from "react";
-import { PageHeader } from "@/components/shared";
-import { Button } from "@/components/ui";
-import { Plus, Trash2, ArrowLeft, Eye } from "lucide-react";
+import { useState, useEffect } from "react";
+import { PageHeader } from "@/components/shared/page-header";
+import { NepaliDatePicker } from "@/components/shared/nepali-date-picker";
+import { Button } from "@/components/ui/button";
+import { getTodayBs, parseBsDate, bsToAd } from "@/lib/utils/date";
+import { Plus, Trash2, ArrowLeft, Eye, Loader2 } from "lucide-react";
 import Link from "next/link";
 
 const VAT_RATE = 0.13;
+
+interface Customer {
+  id: string;
+  name: string;
+  nameNe: string | null;
+  pan: string | null;
+}
 
 interface InvoiceLine {
   id: string;
@@ -29,9 +38,24 @@ const defaultLine: InvoiceLine = {
 };
 
 export default function NewInvoicePage() {
+  const [customers, setCustomers] = useState<Customer[]>([]);
+  const [customersLoading, setCustomersLoading] = useState(true);
+  const [selectedCustomer, setSelectedCustomer] = useState("");
+  const [invoiceDate, setInvoiceDate] = useState(getTodayBs());
+  const [dueDate, setDueDate] = useState("");
   const [lines, setLines] = useState<InvoiceLine[]>([
     { ...defaultLine, id: crypto.randomUUID() },
   ]);
+
+  useEffect(() => {
+    fetch("/api/customers")
+      .then((res) => res.json())
+      .then((data) => {
+        if (data.customers) setCustomers(data.customers);
+      })
+      .catch(console.error)
+      .finally(() => setCustomersLoading(false));
+  }, []);
 
   const addLine = () => {
     setLines([...lines, { ...defaultLine, id: crypto.randomUUID() }]);
@@ -58,6 +82,7 @@ export default function NewInvoicePage() {
     );
   };
 
+  const selectedCustomerData = customers.find((c) => c.id === selectedCustomer);
   const subtotal = lines.reduce((s, l) => s + l.amount, 0);
   const taxableAmount = lines
     .filter((l) => l.taxCode === "S")
@@ -87,23 +112,32 @@ export default function NewInvoicePage() {
               <label className="mb-1 block text-xs font-medium text-muted-foreground">
                 Customer
               </label>
-              <select className="h-9 w-full rounded-md border border-input bg-background px-3 text-sm">
-                <option value="">Walk-in Customer (Cash Sale)</option>
-                <option value="1">ABC Corp (PAN: 123456789)</option>
-                <option value="2">Nepal Traders (PAN: 987654321)</option>
-                <option value="3">Himalayan Supplies (PAN: 456789123)</option>
-              </select>
+              {customersLoading ? (
+                <div className="flex h-9 items-center gap-2 text-xs text-muted-foreground">
+                  <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                  Loading customers...
+                </div>
+              ) : (
+                <select
+                  className="h-9 w-full rounded-md border border-input bg-background px-3 text-sm"
+                  value={selectedCustomer}
+                  onChange={(e) => setSelectedCustomer(e.target.value)}
+                >
+                  <option value="">Walk-in Customer (Cash Sale)</option>
+                  {customers.map((c) => (
+                    <option key={c.id} value={c.id}>
+                      {c.name}{c.pan ? ` (PAN: ${c.pan})` : ""}
+                    </option>
+                  ))}
+                </select>
+              )}
             </div>
-            <div>
-              <label className="mb-1 block text-xs font-medium text-muted-foreground">
-                Invoice Date (BS)
-              </label>
-              <input
-                type="text"
-                defaultValue="2081/08/15"
-                className="h-9 w-full rounded-md border border-input bg-background px-3 text-sm"
-              />
-            </div>
+            <NepaliDatePicker
+              value={invoiceDate}
+              onChange={setInvoiceDate}
+              label="Invoice Date (BS)"
+              labelNe="बीजक मिति (बीएस)"
+            />
             <div>
               <label className="mb-1 block text-xs font-medium text-muted-foreground">
                 Payment Method
@@ -119,16 +153,13 @@ export default function NewInvoicePage() {
                 <option>Credit (30 days)</option>
               </select>
             </div>
-            <div>
-              <label className="mb-1 block text-xs font-medium text-muted-foreground">
-                Due Date
-              </label>
-              <input
-                type="text"
-                defaultValue="2081/08/22"
-                className="h-9 w-full rounded-md border border-input bg-background px-3 text-sm"
-              />
-            </div>
+            <NepaliDatePicker
+              value={dueDate}
+              onChange={setDueDate}
+              label="Due Date"
+              labelNe="भुक्तानी मिति"
+              placeholder="2081/08/22"
+            />
           </div>
         </div>
 

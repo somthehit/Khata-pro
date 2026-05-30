@@ -422,7 +422,7 @@ DECLARE
   interest_part NUMERIC;
   principal_part NUMERIC;
   i INTEGER;
-  current_date DATE;
+  payment_date DATE;
 BEGIN
   SELECT * INTO l FROM loans WHERE id = p_loan_id;
 
@@ -436,17 +436,17 @@ BEGIN
            / (POWER(1 + monthly_rate, l.tenure_months) - 1);
   END IF;
 
-  current_date := l.disbursed_date;
+  payment_date := l.disbursed_date;
 
   FOR i IN 1..l.tenure_months LOOP
     interest_part := balance * monthly_rate;
     principal_part := emi - interest_part;
     balance := balance - principal_part;
-    current_date := current_date + INTERVAL '1 month';
+    payment_date := payment_date + INTERVAL '1 month';
 
     RETURN QUERY SELECT
       i,
-      current_date,
+      payment_date,
       ROUND(principal_part::numeric, 2),
       ROUND(interest_part::numeric, 2),
       ROUND(emi::numeric, 2),
@@ -610,8 +610,6 @@ SELECT
   p.id AS product_id,
   p.name AS product_name,
   p.sku,
-  w.id AS warehouse_id,
-  w.name AS warehouse_name,
   COALESCE(SUM(b.quantity), 0) AS total_quantity,
   COALESCE(SUM(b.quantity * b.cost_price), 0) AS total_value,
   CASE
@@ -620,10 +618,9 @@ SELECT
     ELSE 0
   END AS avg_cost
 FROM products p
-CROSS JOIN warehouses w
-LEFT JOIN batches b ON b.product_id = p.id AND b.warehouse_id = w.id AND b.is_active = true
+LEFT JOIN batches b ON b.product_id = p.id AND b.is_active = true
 WHERE p.is_active = true
-GROUP BY p.id, p.name, p.sku, w.id, w.name;
+GROUP BY p.id, p.name, p.sku;
 
 -- VAT Return Summary View
 CREATE OR REPLACE VIEW vw_vat_summary AS
@@ -753,10 +750,20 @@ CREATE TRIGGER trg_journal_assign_number
   FOR EACH ROW EXECUTE FUNCTION auto_assign_entry_number();
 
 -- Auto-assign invoice numbers
+CREATE OR REPLACE FUNCTION trg_generate_invoice_number()
+RETURNS TRIGGER AS $$
+BEGIN
+  IF NEW.invoice_number IS NULL THEN
+    NEW.invoice_number := generate_invoice_number(NEW.organization_id, NEW.fiscal_year_id);
+  END IF;
+  RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
 CREATE TRIGGER trg_invoice_assign_number
   BEFORE INSERT ON invoices
   FOR EACH ROW
-  EXECUTE FUNCTION generate_invoice_number(NEW.organization_id, NEW.fiscal_year_id);
+  EXECUTE FUNCTION trg_generate_invoice_number();
 
 -- Validate journal balance on item insert/update/delete
 CREATE CONSTRAINT TRIGGER trg_validate_journal_balance

@@ -1,5 +1,6 @@
 export * from "./tax";
 export * from "./coa";
+export * from "./nepal";
 
 export const APP_NAME = "Khata Pro";
 export const APP_NAME_NE = "खाता प्रो";

@@ -4,6 +4,7 @@ import { users } from "./auth";
 export const organizations = pgTable("organizations", {
   id: uuid("id").primaryKey().defaultRandom(),
   name: text("name").notNull(),
+  slug: text("slug").unique(),
   nameNe: text("name_ne"),
   pan: text("pan").unique(),
   vatRegNo: text("vat_reg_no"),
@@ -17,6 +18,7 @@ export const organizations = pgTable("organizations", {
   currentFiscalYear: text("current_fiscal_year"),
   plan: text("plan").default("free"),
   isActive: boolean("is_active").default(true),
+  organizationType: text("organization_type").default("proprietorship"),
   settings: jsonb("settings").default({}),
   createdAt: timestamp("created_at").defaultNow().notNull(),
   updatedAt: timestamp("updated_at").defaultNow().notNull(),

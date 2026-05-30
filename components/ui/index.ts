@@ -12,3 +12,5 @@ export { Input } from "./input";
 export { Label } from "./label";
 export { Badge, badgeVariants } from "./badge";
 export type { BadgeProps } from "./badge";
+export { Checkbox } from "./checkbox";
+export { PasswordInput } from "./password-input";
